@@ -6,8 +6,20 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3B96471130C880E6000FCA57 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B96471030C880E6000FCA57 /* GoogleService-Info.plist */; };
+		3B96471430C881B0000FCA57 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471330C881B0000FCA57 /* FirebaseCore */; };
+		3B96471630C881B6000FCA57 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471530C881B6000FCA57 /* FirebaseAuth */; };
+		3B96471830C881C0000FCA57 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471730C881C0000FCA57 /* FirebaseFirestore */; };
+		3B96471A30C881C7000FCA57 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471930C881C7000FCA57 /* FirebaseStorage */; };
+		3B96471C30C881D0000FCA57 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471B30C881D0000FCA57 /* FirebaseFunctions */; };
+		3B96471E30C88D5C000FCA57 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3B96471D30C88D48000FCA57 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		3B76AB5E30C7452E0058F7FA /* NeuroVie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeuroVie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B96471030C880E6000FCA57 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		3B96471D30C88D48000FCA57 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +35,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B96471430C881B0000FCA57 /* FirebaseCore in Frameworks */,
+				3B96471A30C881C7000FCA57 /* FirebaseStorage in Frameworks */,
+				3B96471C30C881D0000FCA57 /* FirebaseFunctions in Frameworks */,
+				3B96471630C881B6000FCA57 /* FirebaseAuth in Frameworks */,
+				3B96471830C881C0000FCA57 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -32,7 +49,10 @@
 		3B76AB5530C7452E0058F7FA = {
 			isa = PBXGroup;
 			children = (
+				3B96471D30C88D48000FCA57 /* .gitignore */,
 				3B76AB6030C7452E0058F7FA /* NeuroVie */,
+				3B96471030C880E6000FCA57 /* GoogleService-Info.plist */,
+				3B96471230C881B0000FCA57 /* Frameworks */,
 				3B76AB5F30C7452E0058F7FA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +63,13 @@
 				3B76AB5E30C7452E0058F7FA /* NeuroVie.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3B96471230C881B0000FCA57 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -65,6 +92,11 @@
 			);
 			name = NeuroVie;
 			packageProductDependencies = (
+				3B96471330C881B0000FCA57 /* FirebaseCore */,
+				3B96471530C881B6000FCA57 /* FirebaseAuth */,
+				3B96471730C881C0000FCA57 /* FirebaseFirestore */,
+				3B96471930C881C7000FCA57 /* FirebaseStorage */,
+				3B96471B30C881D0000FCA57 /* FirebaseFunctions */,
 			);
 			productName = NeuroVie;
 			productReference = 3B76AB5E30C7452E0058F7FA /* NeuroVie.app */;
@@ -94,6 +126,9 @@
 			);
 			mainGroup = 3B76AB5530C7452E0058F7FA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3B76AB5F30C7452E0058F7FA /* Products */;
 			projectDirPath = "";
@@ -109,6 +144,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B96471E30C88D5C000FCA57 /* .gitignore in Resources */,
+				3B96471130C880E6000FCA57 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,6 +361,45 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3B96471330C881B0000FCA57 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		3B96471530C881B6000FCA57 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3B96471730C881C0000FCA57 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		3B96471930C881C7000FCA57 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		3B96471B30C881D0000FCA57 /* FirebaseFunctions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96470F30C87E7A000FCA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFunctions;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3B76AB5630C7452E0058F7FA /* Project object */;
 }

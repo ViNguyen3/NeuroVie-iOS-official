@@ -1,17 +1,14 @@
-//
-//  NeuroVieApp.swift
-//  NeuroVie
-//
-//  Created by Vi Nguyen on 12/7/26.
-//
-
 import SwiftUI
 
 @main
+@MainActor
 struct NeuroVieApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            LaunchView(appState: appState)
+                .task { appState.start() }
         }
     }
 }
