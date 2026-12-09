@@ -28,8 +28,7 @@ struct KotlinMain: View {
             Group {
                 switch topContent {
                 case .character:
-                    Phase1Placeholder(title: arguments?.name ?? "TopFragmentKotlin",
-                                      detail: "Live2D rendering pending. Avatar metadata is separate from model files.")
+                    TopFragmentKotlin(arguments: arguments)
                 case .notes:
                     Phase1Placeholder(title: "NoteListFragment", detail: "Notes migration pending.")
                 case .calendar:

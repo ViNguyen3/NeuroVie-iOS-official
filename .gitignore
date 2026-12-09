@@ -16,3 +16,7 @@ xcuserdata/
 .env
 .env.*
 Secrets.xcconfig
+
+# Live2D proprietary libraries and assets
+Live2D/Core/
+Live2D/AppBundle/Res/
