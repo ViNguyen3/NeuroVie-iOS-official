@@ -49,10 +49,10 @@ struct KotlinMain: View {
                     if !voice.finalTranscript.isEmpty {
                         Text(voice.finalTranscript).font(.subheadline).lineLimit(3)
                     }
-                    if voice.running { Button("Stop listening") { voice.stop() }.font(.caption) }
+
                 }.frame(maxWidth: .infinity).padding(6)
             }
-            if conversation.busy || !conversation.replyText.isEmpty || !conversation.status.isEmpty {
+            if conversation.loopEnabled || conversation.busy || !conversation.replyText.isEmpty || !conversation.status.isEmpty {
                 VStack(spacing: 4) {
                     if conversation.busy { ProgressView().controlSize(.small) }
                     Text(conversation.status).font(.caption).foregroundStyle(.secondary)
@@ -64,8 +64,8 @@ struct KotlinMain: View {
                                 .textSelection(.enabled)
                         }.frame(maxHeight: 110)
                     }
-                    if conversation.busy {
-                        Button("Stop reply / voice") { conversation.cancel() }.font(.caption)
+                    if conversation.loopEnabled || conversation.busy {
+                        Button("Stop conversation") { conversation.stopLoop() }.font(.caption)
                     }
                 }.padding(6).frame(maxWidth: .infinity)
             }
@@ -75,12 +75,12 @@ struct KotlinMain: View {
                 onVoice: {
                     guard !isPreview, senderUID != nil else { return }
                     topContent = .character
-                    if conversation.busy { conversation.cancel(); return }
-                    if voice.running { voice.stop(); return }
-                    conversation.prepare()
-                    voice.start { [conversation, arguments, senderUID] transcript in
-                        conversation.submit(transcript, arguments: arguments, senderUID: senderUID)
+                    if conversation.loopEnabled || conversation.busy || voice.running {
+                        conversation.stopLoop()
+                        if voice.running { voice.stop() }
+                        return
                     }
+                    conversation.startLoop(voice: voice, arguments: arguments, senderUID: senderUID)
                 },
                 onCalendar: { topContent = .calendar },
                 onChat: { destination = .chat }
@@ -120,34 +120,34 @@ struct KotlinMain: View {
                 }
             }
         }
-        .onDisappear { if voice.running { voice.stop() }; conversation.reset() }
+        .onDisappear { conversation.reset(); if voice.running { voice.stop() } }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { if voice.running { voice.stop() }; conversation.reset() }
+            if phase == .background { conversation.reset(); if voice.running { voice.stop() } }
         }
         .onChange(of: destination) { _, value in
-            if value != nil { if voice.running { voice.stop() }; conversation.prepare() }
+            if value != nil { conversation.prepare(); if voice.running { voice.stop() } }
         }
         .onChange(of: topContent) { _, value in
-            if value != .character { if voice.running { voice.stop() }; conversation.prepare() }
+            if value != .character { conversation.prepare(); if voice.running { voice.stop() } }
         }
         .onChange(of: senderUID) { _, _ in
-            if voice.running { voice.stop() }; conversation.reset()
+            conversation.reset(); if voice.running { voice.stop() }
         }
         .onChange(of: arguments?.uid) { _, _ in
-            if voice.running { voice.stop() }; conversation.reset()
+            conversation.reset(); if voice.running { voice.stop() }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
             if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                raw == AVAudioSession.InterruptionType.began.rawValue {
                 if voice.running { voice.stop(message: "Audio interrupted") }
-                if conversation.busy { conversation.cancel() }
+                else if conversation.loopEnabled || conversation.busy { conversation.stopLoop(message: "Audio interrupted") }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)) { notification in
             if let raw = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
                raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
                 if voice.running { voice.stop(message: "Audio route disconnected") }
-                if conversation.busy { conversation.cancel() }
+                else if conversation.loopEnabled || conversation.busy { conversation.stopLoop(message: "Audio route disconnected") }
             }
         }
     }

@@ -24,12 +24,14 @@ final class RealtimeTranscriptionManager: ObservableObject {
     private var partialByItem: [String: String] = [:]
     private var completedItems: Set<String> = []
     private var onFinalTurn: ((String) -> Void)?
+    private var onStopped: ((String) -> Void)?
 
     func toggle() { if running { stop() } else { start() } }
 
-    func start(onFinal: ((String) -> Void)? = nil) {
+    func start(onFinal: ((String) -> Void)? = nil, onStopped: ((String) -> Void)? = nil) {
         guard !running else { return }
         onFinalTurn = onFinal
+        self.onStopped = onStopped
         #if DEBUG
         print("[NeuroVieVoice] Starting microphone session")
         #endif
@@ -119,7 +121,7 @@ final class RealtimeTranscriptionManager: ObservableObject {
             deadline = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(90)) } catch { return }
                 guard let self, self.generation == id else { return }
-                self.stop(message: "90-second test finished. Tap microphone to restart.")
+                self.stop(message: "No completed turn within 90 seconds. Tap microphone to restart.")
             }
         case "input_audio_buffer.speech_started": status = "Speech detected…"
         case "input_audio_buffer.speech_stopped": status = "Transcribing…"
@@ -139,6 +141,8 @@ final class RealtimeTranscriptionManager: ObservableObject {
             }
             if !text.isEmpty, let callback = onFinalTurn {
                 // Stop capture before asking the backend. Manual stop never submits a turn.
+                // Normal handoff is not a terminal stop of the conversation loop.
+                onStopped = nil
                 stop(message: "Transcript received.")
                 callback(text)
                 return
@@ -265,6 +269,8 @@ final class RealtimeTranscriptionManager: ObservableObject {
     }
 
     func stop(message: String = "Stopped") {
+        let stopped = onStopped
+        onStopped = nil
         onFinalTurn = nil
         generation = UUID(); running = false; status = message
         deadline?.cancel(); startup?.cancel(); sender?.cancel(); receiver?.cancel()
@@ -276,6 +282,8 @@ final class RealtimeTranscriptionManager: ObservableObject {
         socket?.cancel(with: .normalClosure, reason: nil); socket = nil
         if audioActive { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
         audioActive = false; partial = ""; partialByItem = [:]
+        // Report terminal capture failure/timeout only after releasing audio resources.
+        stopped?(message)
     }
 
     private func check(_ id: UUID) throws {

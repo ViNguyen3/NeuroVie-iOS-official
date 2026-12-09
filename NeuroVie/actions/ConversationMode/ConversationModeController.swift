@@ -3,6 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 import Combine
+import UIKit
 import FirebaseAuth
 
 // Phase 4B: authenticated live-talk replies. No persistent memory or device actions yet.
@@ -49,6 +50,9 @@ struct AssistantReplyResult: Decodable {
 @MainActor
 final class ConversationModeController: ObservableObject {
     @Published private(set) var busy = false
+    @Published private(set) var loopEnabled = false
+    private var loopID = UUID()
+    private weak var loopVoice: RealtimeTranscriptionManager?
     @Published private(set) var replyText = ""
     @Published private(set) var status = ""
     @Published private(set) var motionTag = ""
@@ -79,18 +83,68 @@ final class ConversationModeController: ObservableObject {
     private var generation = UUID()
     private var task: Task<Void, Never>?
 
+    // One explicit user start; all later turns are serial and belong to this loop ID.
+    func startLoop(voice: RealtimeTranscriptionManager, arguments: AvatarLaunchArguments?, senderUID: String?) {
+        guard !loopEnabled, !busy, !voice.running else { return }
+        guard let uid = senderUID, Auth.auth().currentUser?.uid == uid,
+              let args = arguments, let avatarID = args.uid, !avatarID.isEmpty else {
+            status = "Sign in and select a character before starting a conversation."
+            return
+        }
+        prepare()
+        loopVoice = voice
+        loopID = UUID(); loopEnabled = true
+        #if DEBUG
+        print("[NeuroVieLoop] Started")
+        #endif
+        arm(loopID, arguments: args, uid: uid)
+    }
+
+    private func arm(_ id: UUID, arguments: AvatarLaunchArguments, uid: String) {
+        guard loopEnabled, loopID == id else { return }
+        guard UIApplication.shared.applicationState == .active,
+              Auth.auth().currentUser?.uid == uid,
+              let voice = loopVoice, !voice.running, !busy else {
+            finishLoop("Conversation stopped. Tap microphone to restart.")
+            return
+        }
+        status = "Conversation active. Speak when listening."
+        #if DEBUG
+        print("[NeuroVieLoop] Opening microphone session")
+        #endif
+        voice.start(onFinal: { [weak self] transcript in
+            guard let self, self.loopEnabled, self.loopID == id else { return }
+            self.submit(transcript, arguments: arguments, senderUID: uid)
+        }, onStopped: { [weak self] message in
+            guard let self, self.loopEnabled, self.loopID == id else { return }
+            self.finishLoop(message)
+        })
+    }
+
+    func stopLoop(message: String = "Conversation stopped.") {
+        finishLoop(message)
+    }
+
+    private func finishLoop(_ message: String) {
+        cancel()
+        status = message
+        #if DEBUG
+        print("[NeuroVieLoop] Ended")
+        #endif
+    }
+
     func prepare() {
         cancel()
         replyText = ""; motionTag = ""; intentType = ""; avatarName = ""
     }
 
-    func submit(_ transcript: String, arguments: AvatarLaunchArguments?, senderUID: String?) {
-        guard !busy else { return }
+    private func submit(_ transcript: String, arguments: AvatarLaunchArguments?, senderUID: String?) {
+        guard loopEnabled, !busy else { return }
         let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
+        guard !text.isEmpty else { finishLoop("No speech received. Tap microphone to restart."); return }
         guard let args = arguments, let avatarID = args.uid, !avatarID.isEmpty,
               let uid = senderUID, Auth.auth().currentUser?.uid == uid else {
-            status = "Sign in and select a character before starting a conversation."; return
+            finishLoop("Sign in and select a character before starting a conversation."); return
         }
         if contextUID != uid || contextAvatar != avatarID {
             history.removeAll(); contextUID = uid; contextAvatar = avatarID
@@ -98,11 +152,25 @@ final class ConversationModeController: ObservableObject {
         let requestBody = AssistantReplyRequest(avatarId: avatarID, voiceId: args.voiceId ?? "",
             userText: text, personality: args.personality ?? "", history: history, runtime: .now())
         let id = UUID(); generation = id
+        let activeLoop = loopID
         avatarName = args.name ?? "Character"
         busy = true; status = "Thinking…"; replyText = ""; motionTag = ""; intentType = ""
         task = Task { [weak self] in
             guard let self else { return }
-            defer { if self.generation == id { self.clearSpeechAnimation(); self.busy = false; self.task = nil } }
+            var resumeListening = false
+            defer {
+                if self.generation == id {
+                    self.clearSpeechAnimation()
+                    self.busy = false; self.task = nil
+                    if self.loopEnabled && self.loopID == activeLoop {
+                        if resumeListening {
+                            self.arm(activeLoop, arguments: args, uid: uid)
+                        } else {
+                            self.finishLoop(self.status)
+                        }
+                    }
+                }
+            }
             do {
                 guard let user = Auth.auth().currentUser, user.uid == uid else { throw Failure("Account changed.") }
                 let token = try await user.getIDToken()
@@ -155,7 +223,14 @@ final class ConversationModeController: ObservableObject {
                         })
                         try self.check(id, uid: uid)
                         self.clearSpeechAnimation()
-                        self.status = "Reply received. Tap microphone to speak again."
+                        self.status = "Resuming listening…"
+                        #if DEBUG
+                        print("[NeuroVieLoop] Playback completed; preparing next turn")
+                        #endif
+                        // SoundUtils has already released playback audio. Allow speaker tail to settle.
+                        try await Task.sleep(for: .milliseconds(350))
+                        try self.check(id, uid: uid)
+                        resumeListening = true
                     } catch {
                         guard self.generation == id else { return }
                         try self.check(id, uid: uid)
@@ -175,7 +250,12 @@ final class ConversationModeController: ObservableObject {
         }
     }
     func cancel() {
-        generation = UUID(); task?.cancel(); task = nil; sound.stop(); clearSpeechAnimation(); busy = false; status = ""
+        // Invalidate both generations BEFORE stopping audio: stop callbacks cannot rearm.
+        let voice = loopVoice
+        loopVoice = nil; loopEnabled = false; loopID = UUID()
+        generation = UUID(); task?.cancel(); task = nil
+        if let voice, voice.running { voice.stop() }
+        sound.stop(); clearSpeechAnimation(); busy = false; status = ""
     }
     func reset() {
         prepare(); history.removeAll(); contextUID = nil; contextAvatar = nil
