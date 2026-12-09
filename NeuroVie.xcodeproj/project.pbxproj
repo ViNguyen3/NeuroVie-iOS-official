@@ -570,6 +570,7 @@
 					"$(SRCROOT)/Live2D/Samples/Metal/Demo/proj.ios.cmake/src",
 					"$(SRCROOT)/Live2D/NeuroVieBridge",
 				);
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "NeuroVie uses your microphone so you can talk to your character. Copy";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -621,6 +622,7 @@
 					"$(SRCROOT)/Live2D/Samples/Metal/Demo/proj.ios.cmake/src",
 					"$(SRCROOT)/Live2D/NeuroVieBridge",
 				);
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "NeuroVie uses your microphone so you can talk to your character. Copy";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
