@@ -62,7 +62,7 @@ struct KotlinMain: View {
                         }.frame(maxHeight: 110)
                     }
                     if conversation.busy {
-                        Button("Cancel reply") { conversation.cancel() }.font(.caption)
+                        Button("Stop reply / voice") { conversation.cancel() }.font(.caption)
                     }
                 }.padding(6).frame(maxWidth: .infinity)
             }
@@ -135,11 +135,17 @@ struct KotlinMain: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
             if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-               raw == AVAudioSession.InterruptionType.began.rawValue, voice.running { voice.stop(message: "Audio interrupted") }
+               raw == AVAudioSession.InterruptionType.began.rawValue {
+                if voice.running { voice.stop(message: "Audio interrupted") }
+                if conversation.busy { conversation.cancel() }
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)) { notification in
             if let raw = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
-               raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue, voice.running { voice.stop(message: "Audio route disconnected") }
+               raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
+                if voice.running { voice.stop(message: "Audio route disconnected") }
+                if conversation.busy { conversation.cancel() }
+            }
         }
     }
 }

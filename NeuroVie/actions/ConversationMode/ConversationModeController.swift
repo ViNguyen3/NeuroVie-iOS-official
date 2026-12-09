@@ -54,6 +54,7 @@ final class ConversationModeController: ObservableObject {
     @Published private(set) var motionTag = ""
     @Published private(set) var intentType = ""
     @Published private(set) var avatarName = ""
+    private let sound = SoundUtils()
     private var history: [AssistantReplyRequest.Turn] = []
     private var contextUID: String?
     private var contextAvatar: String?
@@ -119,6 +120,23 @@ final class ConversationModeController: ObservableObject {
                 #if DEBUG
                 print("[NeuroVieReply] Reply received: \(result.text.count) characters; motion=\(self.motionTag); intent=\(self.intentType); tool=\(result.toolUsed ?? "none")")
                 #endif
+                if !self.replyText.isEmpty {
+                    self.status = "Generating voice…"
+                    do {
+                        try await self.sound.speak(text: result.text, avatarID: avatarID, uid: uid) { provider in
+                            self.status = "Speaking (\(provider))…"
+                        }
+                        try self.check(id, uid: uid)
+                        self.status = "Reply received. Tap microphone to speak again."
+                    } catch {
+                        guard self.generation == id else { return }
+                        try self.check(id, uid: uid)
+                        self.status = "Voice unavailable: \(error.localizedDescription)"
+                        #if DEBUG
+                        print("[NeuroVieTTS] Failed: \(error.localizedDescription)")
+                        #endif
+                    }
+                }
             } catch {
                 guard self.generation == id else { return }
                 self.status = error.localizedDescription
@@ -129,7 +147,7 @@ final class ConversationModeController: ObservableObject {
         }
     }
     func cancel() {
-        generation = UUID(); task?.cancel(); task = nil; busy = false; status = ""
+        generation = UUID(); task?.cancel(); task = nil; sound.stop(); busy = false; status = ""
     }
     func reset() {
         prepare(); history.removeAll(); contextUID = nil; contextAvatar = nil
