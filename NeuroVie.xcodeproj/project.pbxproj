@@ -7,6 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		002CF992B80E441FA85AD5DC /* MetalShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 5645C3E13F83490FA06DD4FF /* MetalShaders.metal */; };
+		00D2B19DBF0B46FDAF583047 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D01D32B00467439FAD40D1B2 /* CoreGraphics.framework */; };
+		02F33FAC789D4F84895E9A10 /* csmRectF.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2A5A394D99D4CC2973A71B3 /* csmRectF.cpp */; };
+		19775610028146A6A7926341 /* CubismDebug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 719571AC08774925836B8583 /* CubismDebug.cpp */; };
+		1EEAA032D40C46AF866FD389 /* CubismUserModel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BAD73E4CF540496FB29D97D9 /* CubismUserModel.cpp */; };
+		273704B2F1B94FFCA9F97C1C /* CubismModel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1030660650BF40D3A8384519 /* CubismModel.cpp */; };
+		28720DDF7A414FBCA95D552D /* LAppTextureManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 10FFD649A7D04D04B741CE99 /* LAppTextureManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		2CFE02A5ABBB441B969F0DF1 /* CubismMotionQueueEntry.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 60456FC082A34F229DA89D36 /* CubismMotionQueueEntry.cpp */; };
+		2F19A993418A4C3697BBFF0D /* CubismMath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3577A1B7592849FF982CC1EB /* CubismMath.cpp */; };
+		2F2337206F2E401F952652EA /* CubismJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4889111B470C482C957A2FEA /* CubismJson.cpp */; };
+		309B0A385FF74BEC9EBB48AC /* CubismFramework.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E5AC1A7C6FD4B688C0E3677 /* CubismFramework.cpp */; };
+		32E2A3BF53E14DF7BB99A583 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0F20F95BCB84BE784FD2936 /* Metal.framework */; };
+		359AAD4FF25A470C84B1908A /* MetalView.m in Sources */ = {isa = PBXBuildFile; fileRef = F5695062B5A84D389FF3BE52 /* MetalView.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		3B96471130C880E6000FCA57 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B96471030C880E6000FCA57 /* GoogleService-Info.plist */; };
 		3B96471430C881B0000FCA57 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471330C881B0000FCA57 /* FirebaseCore */; };
 		3B96471630C881B6000FCA57 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471530C881B6000FCA57 /* FirebaseAuth */; };
@@ -15,138 +28,125 @@
 		3B96471C30C881D0000FCA57 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96471B30C881D0000FCA57 /* FirebaseFunctions */; };
 		3B96471E30C88D5C000FCA57 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3B96471D30C88D48000FCA57 /* .gitignore */; };
 		3B96473730C8DCA5000FCA57 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96473630C8DCA5000FCA57 /* FirebaseDatabase */; };
-		B75BA95EE4064A289090D4FD /* CubismCommandBuffer_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4875AE9947A446BD849C4504 /* CubismCommandBuffer_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		D3A490344AD843B8B253291C /* CubismRenderer_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0663D5EF37484813972B55E9 /* CubismRenderer_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		BB1B5E119AA64F2294079D1C /* CubismRenderingInstanceSingleton_Metal.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FD102C8D58444CF92453A47 /* CubismRenderingInstanceSingleton_Metal.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		5A6523A195044755AF0EC106 /* CubismShader_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 5FED49AECB57450581F8FAC9 /* CubismShader_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		F423C85E5F4147F6ABC18523 /* CubismOffscreenSurface_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = E481C5824CA8452DB641C1BD /* CubismOffscreenSurface_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		7DEAEA2283904899A8252C31 /* CubismPose.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7F7086BCCEC74C6795BFF588 /* CubismPose.cpp */; };
-		CCA0000993C74368BA14CB0C /* CubismRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6F80ABCBF0D14AD39125754C /* CubismRenderer.cpp */; };
-		F8FB70F6EF754BFB9B481010 /* CubismEyeBlink.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B9165C3DF54840A884F79A1D /* CubismEyeBlink.cpp */; };
-		88FDE21C96224E3699791805 /* Live2DHostViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8BC3EFA34B6D46EAA2564294 /* Live2DHostViewController.mm */; };
-		7F42DFCF98384B368A7DD2E3 /* CubismId.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 430A5B46645A41FF8DDE2FDB /* CubismId.cpp */; };
-		002CF992B80E441FA85AD5DC /* MetalShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 5645C3E13F83490FA06DD4FF /* MetalShaders.metal */; };
-		E833E1B5F19B43749DAD4422 /* CubismIdManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1BAA5D388D6F4F999FBE91D2 /* CubismIdManager.cpp */; };
-		73C4C434187B488682C550D9 /* CubismBreath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 430201EF642748C5A759B0D0 /* CubismBreath.cpp */; };
-		CF6C9EBB804948288D221424 /* CubismMoc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 10222E46E5C143279D502646 /* CubismMoc.cpp */; };
-		BF397B896F644DFAA95F9360 /* CubismModelUserData.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D6F318CF136F45D69885C8E8 /* CubismModelUserData.cpp */; };
-		4D4C096B04D24BF7B9AB6437 /* CubismModelUserDataJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C0CBCE9A038D4653A0B10AB7 /* CubismModelUserDataJson.cpp */; };
-		1EEAA032D40C46AF866FD389 /* CubismUserModel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BAD73E4CF540496FB29D97D9 /* CubismUserModel.cpp */; };
-		7B5E621B058645D6B529CC18 /* LAppDefine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 35038E347D6A4A409A3A71F8 /* LAppDefine.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		63A96EBE29DD41FBB6B56078 /* MetalUIView.m in Sources */ = {isa = PBXBuildFile; fileRef = C74EC37609664667BE6E9120 /* MetalUIView.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		3DEA89EDDEEA42CE9B41A9DA /* LAppModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2D0B8C8C4D39458F89132769 /* LAppModel.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		28720DDF7A414FBCA95D552D /* LAppTextureManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 10FFD649A7D04D04B741CE99 /* LAppTextureManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		359AAD4FF25A470C84B1908A /* MetalView.m in Sources */ = {isa = PBXBuildFile; fileRef = F5695062B5A84D389FF3BE52 /* MetalView.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		EB86B1C0AD81465799D93896 /* LAppLive2DManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = A6A3584A59DB4C2FB36731D7 /* LAppLive2DManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		AA1BC8D1D6BE443C8D4FEB24 /* LAppPal.mm in Sources */ = {isa = PBXBuildFile; fileRef = BD67CB9498AE43A9977D2DD4 /* LAppPal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		676F6EB1B48148138D2D4A01 /* LAppSprite.mm in Sources */ = {isa = PBXBuildFile; fileRef = 732492F877DA4238B3B590B5 /* LAppSprite.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		C6EE9E43EA314A6EAC935EF1 /* LAppAllocator.mm in Sources */ = {isa = PBXBuildFile; fileRef = D6D8C7B590374F17BD104159 /* LAppAllocator.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		942755B1B4944BCF893A8203 /* ViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = ACBE326F30244B2FAAAF2C3A /* ViewController.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		6B500C16036C43BAA96A6F3D /* TouchManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = D21A72356F4C4B1096EFA7F8 /* TouchManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		273704B2F1B94FFCA9F97C1C /* CubismModel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1030660650BF40D3A8384519 /* CubismModel.cpp */; };
-		A1652FF7246144AC9A1EA062 /* CubismVector2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 679099FAD1724030ADF000A1 /* CubismVector2.cpp */; };
-		57CC642B32574CCE8341C800 /* CubismViewMatrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8228A4A9891D4D90842A69CD /* CubismViewMatrix.cpp */; };
-		A88647AB1FF9413E881A5C45 /* CubismMatrix44.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 560DD089DF7F47C58745FA43 /* CubismMatrix44.cpp */; };
-		BB3E561102114AAC8489C98F /* CubismPhysicsJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F7BBAD39B9D04D3EBD57C3AC /* CubismPhysicsJson.cpp */; };
-		786BF9B97DD04FCE97ED9DC4 /* CubismPhysics.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CBFEBBDA2F1B46EABCF3C8C6 /* CubismPhysics.cpp */; };
-		58056D9E8BD14356AB829DE7 /* CubismModelMatrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F6EFBADB14A4A7E94C39FAF /* CubismModelMatrix.cpp */; };
-		4A0FD51BDC834EC9A25EFC6C /* CubismTargetPoint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7F6C69EF5E1C4633B3FF9AA8 /* CubismTargetPoint.cpp */; };
-		C8936061017F4BEABAF7E489 /* Live2DPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254AF34DE1DA416D9A41F962 /* Live2DPreviewView.swift */; };
-		02F33FAC789D4F84895E9A10 /* csmRectF.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2A5A394D99D4CC2973A71B3 /* csmRectF.cpp */; };
 		3BA27E3E51164B4EBBACC360 /* csmString.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6C14C20D981F418FA2FD320C /* csmString.cpp */; };
-		2F19A993418A4C3697BBFF0D /* CubismMath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3577A1B7592849FF982CC1EB /* CubismMath.cpp */; };
-		A9345A8C44C04F94AEACC4F8 /* CubismMotionQueueManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DF1EF8E6041F427C89BFE1A6 /* CubismMotionQueueManager.cpp */; };
-		E052741707A0483699A63C80 /* ACubismMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BA2A2985C09643AAB75D37E6 /* ACubismMotion.cpp */; };
-		B02A0FC05BF445AF9150EF79 /* CubismExpressionMotionManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F1A9B8CA0EB4B86A55B2120 /* CubismExpressionMotionManager.cpp */; };
-		6045792006DA4286A2394419 /* CubismMotionManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 757F3300C6DB4B06B7485A45 /* CubismMotionManager.cpp */; };
-		2CFE02A5ABBB441B969F0DF1 /* CubismMotionQueueEntry.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 60456FC082A34F229DA89D36 /* CubismMotionQueueEntry.cpp */; };
-		4711A57016464508A68A2DBD /* CubismMotionJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 16C835ACDBB74D7FAD0EC442 /* CubismMotionJson.cpp */; };
-		4672A74B30074165819377D1 /* CubismMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AA710E4E21044C459C1B0B10 /* CubismMotion.cpp */; };
-		878907D3B72F43CE982B1612 /* CubismExpressionMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09E13DAB9D0348FCB80AE87E /* CubismExpressionMotion.cpp */; };
-		48172D4196994CD6AEA60E21 /* CubismCdiJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0B39733F5CC4402C89BABAF3 /* CubismCdiJson.cpp */; };
-		B43FF8964A144F34941604DF /* CubismDefaultParameterId.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 37CC365A1DDE47E5BBD8B6DC /* CubismDefaultParameterId.cpp */; };
-		309B0A385FF74BEC9EBB48AC /* CubismFramework.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E5AC1A7C6FD4B688C0E3677 /* CubismFramework.cpp */; };
+		3DEA89EDDEEA42CE9B41A9DA /* LAppModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2D0B8C8C4D39458F89132769 /* LAppModel.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		4061735AEAB14981935EB1B5 /* CubismModelSettingJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3C245A4A1A72498EB333528C /* CubismModelSettingJson.cpp */; };
-		19775610028146A6A7926341 /* CubismDebug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 719571AC08774925836B8583 /* CubismDebug.cpp */; };
-		C3FC7985D724411D823FFC0A /* CubismString.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 13B452C2BCC2429394C9BC82 /* CubismString.cpp */; };
-		2F2337206F2E401F952652EA /* CubismJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4889111B470C482C957A2FEA /* CubismJson.cpp */; };
-		9F17B0D8541449B68D6824EC /* TopFragmentKotlin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B44D107E794370B3617F83 /* TopFragmentKotlin.swift */; };
-		CC9CDEE70F414D0C99099525 /* Res in Resources */ = {isa = PBXBuildFile; fileRef = E52097373084447B924951FC /* Res */; };
-		85B7A27E34B649098CE8836F /* Shaders in Resources */ = {isa = PBXBuildFile; fileRef = 0A21B5A10A20468CBD7D2FA4 /* Shaders */; };
-		32E2A3BF53E14DF7BB99A583 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0F20F95BCB84BE784FD2936 /* Metal.framework */; };
+		4672A74B30074165819377D1 /* CubismMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AA710E4E21044C459C1B0B10 /* CubismMotion.cpp */; };
+		4711A57016464508A68A2DBD /* CubismMotionJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 16C835ACDBB74D7FAD0EC442 /* CubismMotionJson.cpp */; };
+		48172D4196994CD6AEA60E21 /* CubismCdiJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0B39733F5CC4402C89BABAF3 /* CubismCdiJson.cpp */; };
+		4A0FD51BDC834EC9A25EFC6C /* CubismTargetPoint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7F6C69EF5E1C4633B3FF9AA8 /* CubismTargetPoint.cpp */; };
+		4D4C096B04D24BF7B9AB6437 /* CubismModelUserDataJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C0CBCE9A038D4653A0B10AB7 /* CubismModelUserDataJson.cpp */; };
+		57CC642B32574CCE8341C800 /* CubismViewMatrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8228A4A9891D4D90842A69CD /* CubismViewMatrix.cpp */; };
+		58056D9E8BD14356AB829DE7 /* CubismModelMatrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F6EFBADB14A4A7E94C39FAF /* CubismModelMatrix.cpp */; };
+		5A6523A195044755AF0EC106 /* CubismShader_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 5FED49AECB57450581F8FAC9 /* CubismShader_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		6045792006DA4286A2394419 /* CubismMotionManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 757F3300C6DB4B06B7485A45 /* CubismMotionManager.cpp */; };
+		63A96EBE29DD41FBB6B56078 /* MetalUIView.m in Sources */ = {isa = PBXBuildFile; fileRef = C74EC37609664667BE6E9120 /* MetalUIView.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		676F6EB1B48148138D2D4A01 /* LAppSprite.mm in Sources */ = {isa = PBXBuildFile; fileRef = 732492F877DA4238B3B590B5 /* LAppSprite.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		6B500C16036C43BAA96A6F3D /* TouchManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = D21A72356F4C4B1096EFA7F8 /* TouchManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		73C4C434187B488682C550D9 /* CubismBreath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 430201EF642748C5A759B0D0 /* CubismBreath.cpp */; };
+		786BF9B97DD04FCE97ED9DC4 /* CubismPhysics.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CBFEBBDA2F1B46EABCF3C8C6 /* CubismPhysics.cpp */; };
+		7B5E621B058645D6B529CC18 /* LAppDefine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 35038E347D6A4A409A3A71F8 /* LAppDefine.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		7DEAEA2283904899A8252C31 /* CubismPose.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7F7086BCCEC74C6795BFF588 /* CubismPose.cpp */; };
 		7DFD7A270D8F4F509CC176E3 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F044BB752844DF3B3DA8304 /* MetalKit.framework */; };
+		7F42DFCF98384B368A7DD2E3 /* CubismId.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 430A5B46645A41FF8DDE2FDB /* CubismId.cpp */; };
+		85B7A27E34B649098CE8836F /* Shaders in Resources */ = {isa = PBXBuildFile; fileRef = 0A21B5A10A20468CBD7D2FA4 /* Shaders */; };
+		878907D3B72F43CE982B1612 /* CubismExpressionMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09E13DAB9D0348FCB80AE87E /* CubismExpressionMotion.cpp */; };
+		88FDE21C96224E3699791805 /* Live2DHostViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8BC3EFA34B6D46EAA2564294 /* Live2DHostViewController.mm */; };
+		942755B1B4944BCF893A8203 /* ViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = ACBE326F30244B2FAAAF2C3A /* ViewController.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		9F17B0D8541449B68D6824EC /* TopFragmentKotlin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B44D107E794370B3617F83 /* TopFragmentKotlin.swift */; };
+		A1652FF7246144AC9A1EA062 /* CubismVector2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 679099FAD1724030ADF000A1 /* CubismVector2.cpp */; };
+		A88647AB1FF9413E881A5C45 /* CubismMatrix44.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 560DD089DF7F47C58745FA43 /* CubismMatrix44.cpp */; };
+		A9345A8C44C04F94AEACC4F8 /* CubismMotionQueueManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DF1EF8E6041F427C89BFE1A6 /* CubismMotionQueueManager.cpp */; };
+		AA1BC8D1D6BE443C8D4FEB24 /* LAppPal.mm in Sources */ = {isa = PBXBuildFile; fileRef = BD67CB9498AE43A9977D2DD4 /* LAppPal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		B02A0FC05BF445AF9150EF79 /* CubismExpressionMotionManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F1A9B8CA0EB4B86A55B2120 /* CubismExpressionMotionManager.cpp */; };
+		B43FF8964A144F34941604DF /* CubismDefaultParameterId.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 37CC365A1DDE47E5BBD8B6DC /* CubismDefaultParameterId.cpp */; };
+		B75BA95EE4064A289090D4FD /* CubismCommandBuffer_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4875AE9947A446BD849C4504 /* CubismCommandBuffer_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		BB1B5E119AA64F2294079D1C /* CubismRenderingInstanceSingleton_Metal.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FD102C8D58444CF92453A47 /* CubismRenderingInstanceSingleton_Metal.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		BB3E561102114AAC8489C98F /* CubismPhysicsJson.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F7BBAD39B9D04D3EBD57C3AC /* CubismPhysicsJson.cpp */; };
+		BF397B896F644DFAA95F9360 /* CubismModelUserData.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D6F318CF136F45D69885C8E8 /* CubismModelUserData.cpp */; };
+		C3FC7985D724411D823FFC0A /* CubismString.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 13B452C2BCC2429394C9BC82 /* CubismString.cpp */; };
+		C6EE9E43EA314A6EAC935EF1 /* LAppAllocator.mm in Sources */ = {isa = PBXBuildFile; fileRef = D6D8C7B590374F17BD104159 /* LAppAllocator.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		C8936061017F4BEABAF7E489 /* Live2DPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254AF34DE1DA416D9A41F962 /* Live2DPreviewView.swift */; };
+		CC9CDEE70F414D0C99099525 /* Res in Resources */ = {isa = PBXBuildFile; fileRef = E52097373084447B924951FC /* Res */; };
+		CCA0000993C74368BA14CB0C /* CubismRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6F80ABCBF0D14AD39125754C /* CubismRenderer.cpp */; };
+		CF6C9EBB804948288D221424 /* CubismMoc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 10222E46E5C143279D502646 /* CubismMoc.cpp */; };
+		D3A490344AD843B8B253291C /* CubismRenderer_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0663D5EF37484813972B55E9 /* CubismRenderer_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		DEAAD95176E041CC87E151C7 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F238FF15B27E4310BDBF2F30 /* QuartzCore.framework */; };
-		00D2B19DBF0B46FDAF583047 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D01D32B00467439FAD40D1B2 /* CoreGraphics.framework */; };
+		E052741707A0483699A63C80 /* ACubismMotion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BA2A2985C09643AAB75D37E6 /* ACubismMotion.cpp */; };
+		E833E1B5F19B43749DAD4422 /* CubismIdManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1BAA5D388D6F4F999FBE91D2 /* CubismIdManager.cpp */; };
+		EB86B1C0AD81465799D93896 /* LAppLive2DManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = A6A3584A59DB4C2FB36731D7 /* LAppLive2DManager.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		F423C85E5F4147F6ABC18523 /* CubismOffscreenSurface_Metal.mm in Sources */ = {isa = PBXBuildFile; fileRef = E481C5824CA8452DB641C1BD /* CubismOffscreenSurface_Metal.mm */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		F8FB70F6EF754BFB9B481010 /* CubismEyeBlink.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B9165C3DF54840A884F79A1D /* CubismEyeBlink.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0663D5EF37484813972B55E9 /* CubismRenderer_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = CubismRenderer_Metal.mm; path = Live2D/Framework/src/Rendering/Metal/CubismRenderer_Metal.mm; sourceTree = SOURCE_ROOT; };
+		09E13DAB9D0348FCB80AE87E /* CubismExpressionMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismExpressionMotion.cpp; path = Live2D/Framework/src/Motion/CubismExpressionMotion.cpp; sourceTree = SOURCE_ROOT; };
+		0A21B5A10A20468CBD7D2FA4 /* Shaders */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Shaders; path = Live2D/AppBundle/Shaders; sourceTree = SOURCE_ROOT; };
+		0B39733F5CC4402C89BABAF3 /* CubismCdiJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismCdiJson.cpp; path = Live2D/Framework/src/CubismCdiJson.cpp; sourceTree = SOURCE_ROOT; };
+		0FD102C8D58444CF92453A47 /* CubismRenderingInstanceSingleton_Metal.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = CubismRenderingInstanceSingleton_Metal.m; path = Live2D/Framework/src/Rendering/Metal/CubismRenderingInstanceSingleton_Metal.m; sourceTree = SOURCE_ROOT; };
+		10222E46E5C143279D502646 /* CubismMoc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMoc.cpp; path = Live2D/Framework/src/Model/CubismMoc.cpp; sourceTree = SOURCE_ROOT; };
+		1030660650BF40D3A8384519 /* CubismModel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismModel.cpp; path = Live2D/Framework/src/Model/CubismModel.cpp; sourceTree = SOURCE_ROOT; };
+		10FFD649A7D04D04B741CE99 /* LAppTextureManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppTextureManager.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppTextureManager.mm; sourceTree = SOURCE_ROOT; };
+		13B452C2BCC2429394C9BC82 /* CubismString.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismString.cpp; path = Live2D/Framework/src/Utils/CubismString.cpp; sourceTree = SOURCE_ROOT; };
+		16C835ACDBB74D7FAD0EC442 /* CubismMotionJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMotionJson.cpp; path = Live2D/Framework/src/Motion/CubismMotionJson.cpp; sourceTree = SOURCE_ROOT; };
+		1BAA5D388D6F4F999FBE91D2 /* CubismIdManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismIdManager.cpp; path = Live2D/NeuroVieBridge/CubismIdManager.cpp; sourceTree = SOURCE_ROOT; };
+		254AF34DE1DA416D9A41F962 /* Live2DPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Live2DPreviewView.swift; path = Live2D/NeuroVieBridge/Live2DPreviewView.swift; sourceTree = SOURCE_ROOT; };
+		2D0B8C8C4D39458F89132769 /* LAppModel.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppModel.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppModel.mm; sourceTree = SOURCE_ROOT; };
+		35038E347D6A4A409A3A71F8 /* LAppDefine.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppDefine.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppDefine.mm; sourceTree = SOURCE_ROOT; };
+		3577A1B7592849FF982CC1EB /* CubismMath.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMath.cpp; path = Live2D/Framework/src/Math/CubismMath.cpp; sourceTree = SOURCE_ROOT; };
+		37CC365A1DDE47E5BBD8B6DC /* CubismDefaultParameterId.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismDefaultParameterId.cpp; path = Live2D/Framework/src/CubismDefaultParameterId.cpp; sourceTree = SOURCE_ROOT; };
 		3B76AB5E30C7452E0058F7FA /* NeuroVie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeuroVie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B96471030C880E6000FCA57 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		3B96471D30C88D48000FCA57 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
-		4875AE9947A446BD849C4504 /* CubismCommandBuffer_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "CubismCommandBuffer_Metal.mm"; path = "Live2D/Framework/src/Rendering/Metal/CubismCommandBuffer_Metal.mm"; sourceTree = SOURCE_ROOT; };
-		0663D5EF37484813972B55E9 /* CubismRenderer_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "CubismRenderer_Metal.mm"; path = "Live2D/Framework/src/Rendering/Metal/CubismRenderer_Metal.mm"; sourceTree = SOURCE_ROOT; };
-		0FD102C8D58444CF92453A47 /* CubismRenderingInstanceSingleton_Metal.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "CubismRenderingInstanceSingleton_Metal.m"; path = "Live2D/Framework/src/Rendering/Metal/CubismRenderingInstanceSingleton_Metal.m"; sourceTree = SOURCE_ROOT; };
-		5FED49AECB57450581F8FAC9 /* CubismShader_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "CubismShader_Metal.mm"; path = "Live2D/Framework/src/Rendering/Metal/CubismShader_Metal.mm"; sourceTree = SOURCE_ROOT; };
-		E481C5824CA8452DB641C1BD /* CubismOffscreenSurface_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "CubismOffscreenSurface_Metal.mm"; path = "Live2D/Framework/src/Rendering/Metal/CubismOffscreenSurface_Metal.mm"; sourceTree = SOURCE_ROOT; };
-		7F7086BCCEC74C6795BFF588 /* CubismPose.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismPose.cpp"; path = "Live2D/Framework/src/Effect/CubismPose.cpp"; sourceTree = SOURCE_ROOT; };
-		6F80ABCBF0D14AD39125754C /* CubismRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismRenderer.cpp"; path = "Live2D/Framework/src/Rendering/CubismRenderer.cpp"; sourceTree = SOURCE_ROOT; };
-		B9165C3DF54840A884F79A1D /* CubismEyeBlink.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismEyeBlink.cpp"; path = "Live2D/Framework/src/Effect/CubismEyeBlink.cpp"; sourceTree = SOURCE_ROOT; };
-		8BC3EFA34B6D46EAA2564294 /* Live2DHostViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "Live2DHostViewController.mm"; path = "Live2D/NeuroVieBridge/Live2DHostViewController.mm"; sourceTree = SOURCE_ROOT; };
-		430A5B46645A41FF8DDE2FDB /* CubismId.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismId.cpp"; path = "Live2D/NeuroVieBridge/CubismId.cpp"; sourceTree = SOURCE_ROOT; };
-		5645C3E13F83490FA06DD4FF /* MetalShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = "MetalShaders.metal"; path = "Live2D/Framework/src/Rendering/Metal/MetalShaders.metal"; sourceTree = SOURCE_ROOT; };
-		1BAA5D388D6F4F999FBE91D2 /* CubismIdManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismIdManager.cpp"; path = "Live2D/NeuroVieBridge/CubismIdManager.cpp"; sourceTree = SOURCE_ROOT; };
-		430201EF642748C5A759B0D0 /* CubismBreath.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismBreath.cpp"; path = "Live2D/Framework/src/Effect/CubismBreath.cpp"; sourceTree = SOURCE_ROOT; };
-		10222E46E5C143279D502646 /* CubismMoc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMoc.cpp"; path = "Live2D/Framework/src/Model/CubismMoc.cpp"; sourceTree = SOURCE_ROOT; };
-		D6F318CF136F45D69885C8E8 /* CubismModelUserData.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismModelUserData.cpp"; path = "Live2D/Framework/src/Model/CubismModelUserData.cpp"; sourceTree = SOURCE_ROOT; };
-		C0CBCE9A038D4653A0B10AB7 /* CubismModelUserDataJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismModelUserDataJson.cpp"; path = "Live2D/Framework/src/Model/CubismModelUserDataJson.cpp"; sourceTree = SOURCE_ROOT; };
-		BAD73E4CF540496FB29D97D9 /* CubismUserModel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismUserModel.cpp"; path = "Live2D/Framework/src/Model/CubismUserModel.cpp"; sourceTree = SOURCE_ROOT; };
-		35038E347D6A4A409A3A71F8 /* LAppDefine.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppDefine.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppDefine.mm"; sourceTree = SOURCE_ROOT; };
-		C74EC37609664667BE6E9120 /* MetalUIView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "MetalUIView.m"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/MetalUIView.m"; sourceTree = SOURCE_ROOT; };
-		2D0B8C8C4D39458F89132769 /* LAppModel.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppModel.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppModel.mm"; sourceTree = SOURCE_ROOT; };
-		10FFD649A7D04D04B741CE99 /* LAppTextureManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppTextureManager.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppTextureManager.mm"; sourceTree = SOURCE_ROOT; };
-		F5695062B5A84D389FF3BE52 /* MetalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "MetalView.m"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/MetalView.m"; sourceTree = SOURCE_ROOT; };
-		A6A3584A59DB4C2FB36731D7 /* LAppLive2DManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppLive2DManager.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppLive2DManager.mm"; sourceTree = SOURCE_ROOT; };
-		BD67CB9498AE43A9977D2DD4 /* LAppPal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppPal.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppPal.mm"; sourceTree = SOURCE_ROOT; };
-		732492F877DA4238B3B590B5 /* LAppSprite.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppSprite.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppSprite.mm"; sourceTree = SOURCE_ROOT; };
-		D6D8C7B590374F17BD104159 /* LAppAllocator.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "LAppAllocator.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppAllocator.mm"; sourceTree = SOURCE_ROOT; };
-		ACBE326F30244B2FAAAF2C3A /* ViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "ViewController.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/ViewController.mm"; sourceTree = SOURCE_ROOT; };
-		D21A72356F4C4B1096EFA7F8 /* TouchManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "TouchManager.mm"; path = "Live2D/Samples/Metal/Demo/proj.ios.cmake/src/TouchManager.mm"; sourceTree = SOURCE_ROOT; };
-		1030660650BF40D3A8384519 /* CubismModel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismModel.cpp"; path = "Live2D/Framework/src/Model/CubismModel.cpp"; sourceTree = SOURCE_ROOT; };
-		679099FAD1724030ADF000A1 /* CubismVector2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismVector2.cpp"; path = "Live2D/Framework/src/Math/CubismVector2.cpp"; sourceTree = SOURCE_ROOT; };
-		8228A4A9891D4D90842A69CD /* CubismViewMatrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismViewMatrix.cpp"; path = "Live2D/Framework/src/Math/CubismViewMatrix.cpp"; sourceTree = SOURCE_ROOT; };
-		560DD089DF7F47C58745FA43 /* CubismMatrix44.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMatrix44.cpp"; path = "Live2D/Framework/src/Math/CubismMatrix44.cpp"; sourceTree = SOURCE_ROOT; };
-		F7BBAD39B9D04D3EBD57C3AC /* CubismPhysicsJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismPhysicsJson.cpp"; path = "Live2D/Framework/src/Physics/CubismPhysicsJson.cpp"; sourceTree = SOURCE_ROOT; };
-		CBFEBBDA2F1B46EABCF3C8C6 /* CubismPhysics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismPhysics.cpp"; path = "Live2D/Framework/src/Physics/CubismPhysics.cpp"; sourceTree = SOURCE_ROOT; };
-		4F6EFBADB14A4A7E94C39FAF /* CubismModelMatrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismModelMatrix.cpp"; path = "Live2D/Framework/src/Math/CubismModelMatrix.cpp"; sourceTree = SOURCE_ROOT; };
-		7F6C69EF5E1C4633B3FF9AA8 /* CubismTargetPoint.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismTargetPoint.cpp"; path = "Live2D/Framework/src/Math/CubismTargetPoint.cpp"; sourceTree = SOURCE_ROOT; };
-		254AF34DE1DA416D9A41F962 /* Live2DPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Live2DPreviewView.swift"; path = "Live2D/NeuroVieBridge/Live2DPreviewView.swift"; sourceTree = SOURCE_ROOT; };
-		A2A5A394D99D4CC2973A71B3 /* csmRectF.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "csmRectF.cpp"; path = "Live2D/Framework/src/Type/csmRectF.cpp"; sourceTree = SOURCE_ROOT; };
-		6C14C20D981F418FA2FD320C /* csmString.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "csmString.cpp"; path = "Live2D/Framework/src/Type/csmString.cpp"; sourceTree = SOURCE_ROOT; };
-		3577A1B7592849FF982CC1EB /* CubismMath.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMath.cpp"; path = "Live2D/Framework/src/Math/CubismMath.cpp"; sourceTree = SOURCE_ROOT; };
-		DF1EF8E6041F427C89BFE1A6 /* CubismMotionQueueManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMotionQueueManager.cpp"; path = "Live2D/Framework/src/Motion/CubismMotionQueueManager.cpp"; sourceTree = SOURCE_ROOT; };
-		BA2A2985C09643AAB75D37E6 /* ACubismMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "ACubismMotion.cpp"; path = "Live2D/Framework/src/Motion/ACubismMotion.cpp"; sourceTree = SOURCE_ROOT; };
-		4F1A9B8CA0EB4B86A55B2120 /* CubismExpressionMotionManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismExpressionMotionManager.cpp"; path = "Live2D/Framework/src/Motion/CubismExpressionMotionManager.cpp"; sourceTree = SOURCE_ROOT; };
-		757F3300C6DB4B06B7485A45 /* CubismMotionManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMotionManager.cpp"; path = "Live2D/Framework/src/Motion/CubismMotionManager.cpp"; sourceTree = SOURCE_ROOT; };
-		60456FC082A34F229DA89D36 /* CubismMotionQueueEntry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMotionQueueEntry.cpp"; path = "Live2D/Framework/src/Motion/CubismMotionQueueEntry.cpp"; sourceTree = SOURCE_ROOT; };
-		16C835ACDBB74D7FAD0EC442 /* CubismMotionJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMotionJson.cpp"; path = "Live2D/Framework/src/Motion/CubismMotionJson.cpp"; sourceTree = SOURCE_ROOT; };
-		AA710E4E21044C459C1B0B10 /* CubismMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismMotion.cpp"; path = "Live2D/Framework/src/Motion/CubismMotion.cpp"; sourceTree = SOURCE_ROOT; };
-		09E13DAB9D0348FCB80AE87E /* CubismExpressionMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismExpressionMotion.cpp"; path = "Live2D/Framework/src/Motion/CubismExpressionMotion.cpp"; sourceTree = SOURCE_ROOT; };
-		0B39733F5CC4402C89BABAF3 /* CubismCdiJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismCdiJson.cpp"; path = "Live2D/Framework/src/CubismCdiJson.cpp"; sourceTree = SOURCE_ROOT; };
-		37CC365A1DDE47E5BBD8B6DC /* CubismDefaultParameterId.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismDefaultParameterId.cpp"; path = "Live2D/Framework/src/CubismDefaultParameterId.cpp"; sourceTree = SOURCE_ROOT; };
-		8E5AC1A7C6FD4B688C0E3677 /* CubismFramework.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismFramework.cpp"; path = "Live2D/Framework/src/CubismFramework.cpp"; sourceTree = SOURCE_ROOT; };
-		3C245A4A1A72498EB333528C /* CubismModelSettingJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismModelSettingJson.cpp"; path = "Live2D/Framework/src/CubismModelSettingJson.cpp"; sourceTree = SOURCE_ROOT; };
-		719571AC08774925836B8583 /* CubismDebug.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismDebug.cpp"; path = "Live2D/Framework/src/Utils/CubismDebug.cpp"; sourceTree = SOURCE_ROOT; };
-		13B452C2BCC2429394C9BC82 /* CubismString.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismString.cpp"; path = "Live2D/Framework/src/Utils/CubismString.cpp"; sourceTree = SOURCE_ROOT; };
-		4889111B470C482C957A2FEA /* CubismJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "CubismJson.cpp"; path = "Live2D/Framework/src/Utils/CubismJson.cpp"; sourceTree = SOURCE_ROOT; };
-		79B44D107E794370B3617F83 /* TopFragmentKotlin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TopFragmentKotlin.swift"; path = "Live2D/NeuroVieBridge/TopFragmentKotlin.swift"; sourceTree = SOURCE_ROOT; };
-		85EDDA268FF7461C9ABC5784 /* Live2DHostViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Live2DHostViewController.h"; path = "Live2D/NeuroVieBridge/Live2DHostViewController.h"; sourceTree = SOURCE_ROOT; };
+		3C245A4A1A72498EB333528C /* CubismModelSettingJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismModelSettingJson.cpp; path = Live2D/Framework/src/CubismModelSettingJson.cpp; sourceTree = SOURCE_ROOT; };
+		430201EF642748C5A759B0D0 /* CubismBreath.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismBreath.cpp; path = Live2D/Framework/src/Effect/CubismBreath.cpp; sourceTree = SOURCE_ROOT; };
+		430A5B46645A41FF8DDE2FDB /* CubismId.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismId.cpp; path = Live2D/NeuroVieBridge/CubismId.cpp; sourceTree = SOURCE_ROOT; };
+		4875AE9947A446BD849C4504 /* CubismCommandBuffer_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = CubismCommandBuffer_Metal.mm; path = Live2D/Framework/src/Rendering/Metal/CubismCommandBuffer_Metal.mm; sourceTree = SOURCE_ROOT; };
+		4889111B470C482C957A2FEA /* CubismJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismJson.cpp; path = Live2D/Framework/src/Utils/CubismJson.cpp; sourceTree = SOURCE_ROOT; };
+		4F1A9B8CA0EB4B86A55B2120 /* CubismExpressionMotionManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismExpressionMotionManager.cpp; path = Live2D/Framework/src/Motion/CubismExpressionMotionManager.cpp; sourceTree = SOURCE_ROOT; };
+		4F6EFBADB14A4A7E94C39FAF /* CubismModelMatrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismModelMatrix.cpp; path = Live2D/Framework/src/Math/CubismModelMatrix.cpp; sourceTree = SOURCE_ROOT; };
+		560DD089DF7F47C58745FA43 /* CubismMatrix44.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMatrix44.cpp; path = Live2D/Framework/src/Math/CubismMatrix44.cpp; sourceTree = SOURCE_ROOT; };
+		5645C3E13F83490FA06DD4FF /* MetalShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = MetalShaders.metal; path = Live2D/Framework/src/Rendering/Metal/MetalShaders.metal; sourceTree = SOURCE_ROOT; };
+		5FED49AECB57450581F8FAC9 /* CubismShader_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = CubismShader_Metal.mm; path = Live2D/Framework/src/Rendering/Metal/CubismShader_Metal.mm; sourceTree = SOURCE_ROOT; };
+		60456FC082A34F229DA89D36 /* CubismMotionQueueEntry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMotionQueueEntry.cpp; path = Live2D/Framework/src/Motion/CubismMotionQueueEntry.cpp; sourceTree = SOURCE_ROOT; };
+		679099FAD1724030ADF000A1 /* CubismVector2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismVector2.cpp; path = Live2D/Framework/src/Math/CubismVector2.cpp; sourceTree = SOURCE_ROOT; };
+		6C14C20D981F418FA2FD320C /* csmString.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = csmString.cpp; path = Live2D/Framework/src/Type/csmString.cpp; sourceTree = SOURCE_ROOT; };
+		6F044BB752844DF3B3DA8304 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		6F80ABCBF0D14AD39125754C /* CubismRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismRenderer.cpp; path = Live2D/Framework/src/Rendering/CubismRenderer.cpp; sourceTree = SOURCE_ROOT; };
+		719571AC08774925836B8583 /* CubismDebug.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismDebug.cpp; path = Live2D/Framework/src/Utils/CubismDebug.cpp; sourceTree = SOURCE_ROOT; };
+		732492F877DA4238B3B590B5 /* LAppSprite.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppSprite.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppSprite.mm; sourceTree = SOURCE_ROOT; };
+		757F3300C6DB4B06B7485A45 /* CubismMotionManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMotionManager.cpp; path = Live2D/Framework/src/Motion/CubismMotionManager.cpp; sourceTree = SOURCE_ROOT; };
+		79B44D107E794370B3617F83 /* TopFragmentKotlin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TopFragmentKotlin.swift; path = Live2D/NeuroVieBridge/TopFragmentKotlin.swift; sourceTree = SOURCE_ROOT; };
+		7F6C69EF5E1C4633B3FF9AA8 /* CubismTargetPoint.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismTargetPoint.cpp; path = Live2D/Framework/src/Math/CubismTargetPoint.cpp; sourceTree = SOURCE_ROOT; };
+		7F7086BCCEC74C6795BFF588 /* CubismPose.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismPose.cpp; path = Live2D/Framework/src/Effect/CubismPose.cpp; sourceTree = SOURCE_ROOT; };
+		8228A4A9891D4D90842A69CD /* CubismViewMatrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismViewMatrix.cpp; path = Live2D/Framework/src/Math/CubismViewMatrix.cpp; sourceTree = SOURCE_ROOT; };
+		85EDDA268FF7461C9ABC5784 /* Live2DHostViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Live2DHostViewController.h; path = Live2D/NeuroVieBridge/Live2DHostViewController.h; sourceTree = SOURCE_ROOT; };
+		8BC3EFA34B6D46EAA2564294 /* Live2DHostViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = Live2DHostViewController.mm; path = Live2D/NeuroVieBridge/Live2DHostViewController.mm; sourceTree = SOURCE_ROOT; };
+		8E5AC1A7C6FD4B688C0E3677 /* CubismFramework.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismFramework.cpp; path = Live2D/Framework/src/CubismFramework.cpp; sourceTree = SOURCE_ROOT; };
+		A2A5A394D99D4CC2973A71B3 /* csmRectF.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = csmRectF.cpp; path = Live2D/Framework/src/Type/csmRectF.cpp; sourceTree = SOURCE_ROOT; };
+		A6A3584A59DB4C2FB36731D7 /* LAppLive2DManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppLive2DManager.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppLive2DManager.mm; sourceTree = SOURCE_ROOT; };
+		AA710E4E21044C459C1B0B10 /* CubismMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMotion.cpp; path = Live2D/Framework/src/Motion/CubismMotion.cpp; sourceTree = SOURCE_ROOT; };
+		ACBE326F30244B2FAAAF2C3A /* ViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = ViewController.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/ViewController.mm; sourceTree = SOURCE_ROOT; };
+		B9165C3DF54840A884F79A1D /* CubismEyeBlink.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismEyeBlink.cpp; path = Live2D/Framework/src/Effect/CubismEyeBlink.cpp; sourceTree = SOURCE_ROOT; };
 		B91C64E7C228408AB2A6AAC0 /* NeuroVie-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "NeuroVie-Bridging-Header.h"; path = "Live2D/NeuroVieBridge/NeuroVie-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
-		E52097373084447B924951FC /* Res */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Res"; path = "Live2D/AppBundle/Res"; sourceTree = SOURCE_ROOT; };
-		0A21B5A10A20468CBD7D2FA4 /* Shaders */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Shaders"; path = "Live2D/AppBundle/Shaders"; sourceTree = SOURCE_ROOT; };
-		D0F20F95BCB84BE784FD2936 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "Metal.framework"; path = "System/Library/Frameworks/Metal.framework"; sourceTree = SDKROOT; };
-		6F044BB752844DF3B3DA8304 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "MetalKit.framework"; path = "System/Library/Frameworks/MetalKit.framework"; sourceTree = SDKROOT; };
-		F238FF15B27E4310BDBF2F30 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "QuartzCore.framework"; path = "System/Library/Frameworks/QuartzCore.framework"; sourceTree = SDKROOT; };
-		D01D32B00467439FAD40D1B2 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreGraphics.framework"; path = "System/Library/Frameworks/CoreGraphics.framework"; sourceTree = SDKROOT; };
+		BA2A2985C09643AAB75D37E6 /* ACubismMotion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ACubismMotion.cpp; path = Live2D/Framework/src/Motion/ACubismMotion.cpp; sourceTree = SOURCE_ROOT; };
+		BAD73E4CF540496FB29D97D9 /* CubismUserModel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismUserModel.cpp; path = Live2D/Framework/src/Model/CubismUserModel.cpp; sourceTree = SOURCE_ROOT; };
+		BD67CB9498AE43A9977D2DD4 /* LAppPal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppPal.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppPal.mm; sourceTree = SOURCE_ROOT; };
+		C0CBCE9A038D4653A0B10AB7 /* CubismModelUserDataJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismModelUserDataJson.cpp; path = Live2D/Framework/src/Model/CubismModelUserDataJson.cpp; sourceTree = SOURCE_ROOT; };
+		C74EC37609664667BE6E9120 /* MetalUIView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MetalUIView.m; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/MetalUIView.m; sourceTree = SOURCE_ROOT; };
+		CBFEBBDA2F1B46EABCF3C8C6 /* CubismPhysics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismPhysics.cpp; path = Live2D/Framework/src/Physics/CubismPhysics.cpp; sourceTree = SOURCE_ROOT; };
+		D01D32B00467439FAD40D1B2 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		D0F20F95BCB84BE784FD2936 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		D21A72356F4C4B1096EFA7F8 /* TouchManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = TouchManager.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/TouchManager.mm; sourceTree = SOURCE_ROOT; };
+		D6D8C7B590374F17BD104159 /* LAppAllocator.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = LAppAllocator.mm; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/LAppAllocator.mm; sourceTree = SOURCE_ROOT; };
+		D6F318CF136F45D69885C8E8 /* CubismModelUserData.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismModelUserData.cpp; path = Live2D/Framework/src/Model/CubismModelUserData.cpp; sourceTree = SOURCE_ROOT; };
+		DF1EF8E6041F427C89BFE1A6 /* CubismMotionQueueManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismMotionQueueManager.cpp; path = Live2D/Framework/src/Motion/CubismMotionQueueManager.cpp; sourceTree = SOURCE_ROOT; };
+		E481C5824CA8452DB641C1BD /* CubismOffscreenSurface_Metal.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = CubismOffscreenSurface_Metal.mm; path = Live2D/Framework/src/Rendering/Metal/CubismOffscreenSurface_Metal.mm; sourceTree = SOURCE_ROOT; };
+		E52097373084447B924951FC /* Res */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Res; path = Live2D/AppBundle/Res; sourceTree = SOURCE_ROOT; };
+		F238FF15B27E4310BDBF2F30 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		F5695062B5A84D389FF3BE52 /* MetalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MetalView.m; path = Live2D/Samples/Metal/Demo/proj.ios.cmake/src/MetalView.m; sourceTree = SOURCE_ROOT; };
+		F7BBAD39B9D04D3EBD57C3AC /* CubismPhysicsJson.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = CubismPhysicsJson.cpp; path = Live2D/Framework/src/Physics/CubismPhysicsJson.cpp; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -549,18 +549,19 @@
 		3B76AB6A30C7452E0058F7FA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QZZVKKN3LP;
+				ENABLE_PREVIEWS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
-					"CSM_TARGET_IPHONE_ES2",
+					CSM_TARGET_IPHONE_ES2,
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lLive2DCubismCore",
-				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Live2D/Core/lib/ios/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
-				);
+				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Live2D/Core/include",
@@ -569,16 +570,6 @@
 					"$(SRCROOT)/Live2D/Samples/Metal/Demo/proj.ios.cmake/src",
 					"$(SRCROOT)/Live2D/NeuroVieBridge",
 				);
-				SWIFT_OBJC_BRIDGING_HEADER = "Live2D/NeuroVieBridge/NeuroVie-Bridging-Header.h";
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QZZVKKN3LP;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -588,10 +579,19 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Live2D/Core/lib/ios/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
+				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lLive2DCubismCore",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.neurovie.NeuroVie;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Live2D/NeuroVieBridge/NeuroVie-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -600,18 +600,19 @@
 		3B76AB6B30C7452E0058F7FA /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QZZVKKN3LP;
+				ENABLE_PREVIEWS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
-					"CSM_TARGET_IPHONE_ES2",
+					CSM_TARGET_IPHONE_ES2,
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lLive2DCubismCore",
-				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Live2D/Core/lib/ios/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
-				);
+				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Live2D/Core/include",
@@ -620,16 +621,6 @@
 					"$(SRCROOT)/Live2D/Samples/Metal/Demo/proj.ios.cmake/src",
 					"$(SRCROOT)/Live2D/NeuroVieBridge",
 				);
-				SWIFT_OBJC_BRIDGING_HEADER = "Live2D/NeuroVieBridge/NeuroVie-Bridging-Header.h";
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QZZVKKN3LP;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -639,10 +630,19 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Live2D/Core/lib/ios/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)",
+				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lLive2DCubismCore",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.neurovie.NeuroVie;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Live2D/NeuroVieBridge/NeuroVie-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

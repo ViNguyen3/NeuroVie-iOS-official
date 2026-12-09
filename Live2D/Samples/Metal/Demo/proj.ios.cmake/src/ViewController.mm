@@ -390,10 +390,7 @@ namespace {
         [live2DManager onTap:x floatY:y];
 
         // 歯車にタップしたか
-        if ([_gear isHit:point.x PointY:pointY])
-        {
-            [live2DManager nextScene];
-        }
+        // NeuroVie: sample gear tap action disabled.
 
 //        // 電源ボタンにタップしたか
 //        if ([_power isHit:point.x PointY:pointY])
@@ -401,10 +398,7 @@ namespace {
 //            AppDelegate *delegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
 //            [delegate finishApplication];
 //        }
-        if ([_power isHit:point.x PointY:pointY])
-        {
-            [self dismissViewControllerAnimated:YES completion:nil];
-        }
+        // NeuroVie: sample power tap action disabled.
     }
 }
 
@@ -488,15 +482,9 @@ namespace {
         [_back renderImmidiate:renderEncoder];
     }
 
-    if (_gear != nil)
-    {
-        [_gear renderImmidiate:renderEncoder];
-    }
+    // NeuroVie: sample gear control is not displayed.
 
-    if (_power != nil)
-    {
-        [_power renderImmidiate:renderEncoder];
-    }
+    // NeuroVie: sample power control is not displayed.
 }
 
 - (void)renderToMetalLayer:(nonnull CAMetalLayer *)layer
