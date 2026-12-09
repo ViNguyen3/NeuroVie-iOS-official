@@ -20,6 +20,7 @@ struct KotlinMain: View {
     @State private var topContent: TopContent = .character
     @State private var destination: Destination?
     @StateObject private var voice = RealtimeTranscriptionManager()
+    @StateObject private var conversation = ConversationModeController()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -48,13 +49,35 @@ struct KotlinMain: View {
                     if voice.running { Button("Stop listening") { voice.stop() }.font(.caption) }
                 }.frame(maxWidth: .infinity).padding(6)
             }
+            if conversation.busy || !conversation.replyText.isEmpty || !conversation.status.isEmpty {
+                VStack(spacing: 4) {
+                    if conversation.busy { ProgressView().controlSize(.small) }
+                    Text(conversation.status).font(.caption).foregroundStyle(.secondary)
+                    if !conversation.replyText.isEmpty {
+                        Text(conversation.avatarName).font(.caption).fontWeight(.semibold)
+                        ScrollView {
+                            Text(conversation.replyText).font(.subheadline)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .textSelection(.enabled)
+                        }.frame(maxHeight: 110)
+                    }
+                    if conversation.busy {
+                        Button("Cancel reply") { conversation.cancel() }.font(.caption)
+                    }
+                }.padding(6).frame(maxWidth: .infinity)
+            }
             NavigatorBarView(
                 onMenu: { destination = .menu },
                 onNotes: { topContent = .notes },
                 onVoice: {
                     guard !isPreview, senderUID != nil else { return }
                     topContent = .character
-                    voice.toggle()
+                    if conversation.busy { conversation.cancel(); return }
+                    if voice.running { voice.stop(); return }
+                    conversation.prepare()
+                    voice.start { [conversation, arguments, senderUID] transcript in
+                        conversation.submit(transcript, arguments: arguments, senderUID: senderUID)
+                    }
                 },
                 onCalendar: { topContent = .calendar },
                 onChat: { destination = .chat }
@@ -94,18 +117,21 @@ struct KotlinMain: View {
                 }
             }
         }
-        .onDisappear { if voice.running { voice.stop() } }
+        .onDisappear { if voice.running { voice.stop() }; conversation.reset() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background && voice.running { voice.stop() }
+            if phase == .background { if voice.running { voice.stop() }; conversation.reset() }
         }
         .onChange(of: destination) { _, value in
-            if value != nil && voice.running { voice.stop() }
+            if value != nil { if voice.running { voice.stop() }; conversation.prepare() }
         }
         .onChange(of: topContent) { _, value in
-            if value != .character && voice.running { voice.stop() }
+            if value != .character { if voice.running { voice.stop() }; conversation.prepare() }
         }
         .onChange(of: senderUID) { _, _ in
-            if voice.running { voice.stop() }
+            if voice.running { voice.stop() }; conversation.reset()
+        }
+        .onChange(of: arguments?.uid) { _, _ in
+            if voice.running { voice.stop() }; conversation.reset()
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
             if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,

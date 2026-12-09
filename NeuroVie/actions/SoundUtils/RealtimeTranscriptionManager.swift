@@ -23,11 +23,13 @@ final class RealtimeTranscriptionManager: ObservableObject {
     private var audioContinuation: AsyncThrowingStream<Data, Error>.Continuation?
     private var partialByItem: [String: String] = [:]
     private var completedItems: Set<String> = []
+    private var onFinalTurn: ((String) -> Void)?
 
     func toggle() { if running { stop() } else { start() } }
 
-    func start() {
+    func start(onFinal: ((String) -> Void)? = nil) {
         guard !running else { return }
+        onFinalTurn = onFinal
         #if DEBUG
         print("[NeuroVieVoice] Starting microphone session")
         #endif
@@ -134,6 +136,12 @@ final class RealtimeTranscriptionManager: ObservableObject {
                 #if DEBUG
                 print("[NeuroVieVoice] Final transcript received: \(text.count) characters")
                 #endif
+            }
+            if !text.isEmpty, let callback = onFinalTurn {
+                // Stop capture before asking the backend. Manual stop never submits a turn.
+                stop(message: "Transcript received.")
+                callback(text)
+                return
             }
             status = "Listening…"
         case "conversation.item.input_audio_transcription.failed", "error":
@@ -257,6 +265,7 @@ final class RealtimeTranscriptionManager: ObservableObject {
     }
 
     func stop(message: String = "Stopped") {
+        onFinalTurn = nil
         generation = UUID(); running = false; status = message
         deadline?.cancel(); startup?.cancel(); sender?.cancel(); receiver?.cancel()
         deadline = nil; startup = nil; sender = nil; receiver = nil
