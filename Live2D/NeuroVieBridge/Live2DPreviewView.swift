@@ -21,10 +21,15 @@ struct Live2DPreviewView: UIViewControllerRepresentable {
     final class Coordinator { var lastReaction: UUID? }
     func makeCoordinator() -> Coordinator { Coordinator() }
     let reaction: Live2DReaction?
+    let speechMouthLevel: Float
+    let speechActive: Bool
     let modelName: String
     let localModelPath: String?
 
-    init(modelName: String, localModelPath: String? = nil, reaction: Live2DReaction? = nil) {
+    init(modelName: String, localModelPath: String? = nil, reaction: Live2DReaction? = nil,
+         speechMouthLevel: Float = 0, speechActive: Bool = false) {
+        self.speechMouthLevel = speechMouthLevel
+        self.speechActive = speechActive
         self.reaction = reaction
         self.modelName = modelName
         self.localModelPath = localModelPath
@@ -44,14 +49,20 @@ struct Live2DPreviewView: UIViewControllerRepresentable {
 
             uiViewController.modelName = modelName
             uiViewController.localModelPath = localModelPath
+            uiViewController.setSpeechMouthLevel(0, active: false)
             uiViewController.loadModelNamed(modelName, localPath: localModelPath)
             // Never apply an old model's event to a newly selected character.
             context.coordinator.lastReaction = reaction?.id
             return
         }
+        uiViewController.setSpeechMouthLevel(speechMouthLevel, active: speechActive)
         if let reaction, context.coordinator.lastReaction != reaction.id {
             context.coordinator.lastReaction = reaction.id
             uiViewController.playReaction(group: reaction.group.rawValue, mode: reaction.mode.rawValue)
         }
+    }
+
+    static func dismantleUIViewController(_ uiViewController: Live2DHostViewController, coordinator: Coordinator) {
+        uiViewController.setSpeechMouthLevel(0, active: false)
     }
 }

@@ -54,7 +54,25 @@ final class ConversationModeController: ObservableObject {
     @Published private(set) var motionTag = ""
     @Published private(set) var intentType = ""
     @Published private(set) var avatarName = ""
+    @Published private(set) var speechMouthLevel: Float = 0
+    @Published private(set) var speechActive = false
+    @Published private(set) var speechReaction: Live2DReaction?
     private let sound = SoundUtils()
+
+    private func clearSpeechAnimation() {
+        speechMouthLevel = 0
+        speechActive = false
+        speechReaction = nil
+    }
+    private static func reactionGroup(_ tag: String) -> Live2DReaction.Group {
+        switch tag.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "HAPPY": return .happy
+        case "SAD": return .sad
+        case "ANGRY": return .angry
+        case "IDLE": return .idle
+        default: return .tapBody
+        }
+    }
     private var history: [AssistantReplyRequest.Turn] = []
     private var contextUID: String?
     private var contextAvatar: String?
@@ -84,7 +102,7 @@ final class ConversationModeController: ObservableObject {
         busy = true; status = "Thinking…"; replyText = ""; motionTag = ""; intentType = ""
         task = Task { [weak self] in
             guard let self else { return }
-            defer { if self.generation == id { self.busy = false; self.task = nil } }
+            defer { if self.generation == id { self.clearSpeechAnimation(); self.busy = false; self.task = nil } }
             do {
                 guard let user = Auth.auth().currentUser, user.uid == uid else { throw Failure("Account changed.") }
                 let token = try await user.getIDToken()
@@ -123,10 +141,20 @@ final class ConversationModeController: ObservableObject {
                 if !self.replyText.isEmpty {
                     self.status = "Generating voice…"
                     do {
-                        try await self.sound.speak(text: result.text, avatarID: avatarID, uid: uid) { provider in
+                        try await self.sound.speak(text: result.text, avatarID: avatarID, uid: uid, onPlaying: { provider in
+                            guard self.generation == id else { return }
                             self.status = "Speaking (\(provider))…"
-                        }
+                            self.speechActive = true
+                            self.speechReaction = Live2DReaction(group: Self.reactionGroup(self.motionTag), mode: .automatic)
+                            #if DEBUG
+                            print("[NeuroVieLipSync] Started; reaction=\(self.motionTag)")
+                            #endif
+                        }, onMouthLevel: { level in
+                            guard self.generation == id else { return }
+                            self.speechMouthLevel = level
+                        })
                         try self.check(id, uid: uid)
+                        self.clearSpeechAnimation()
                         self.status = "Reply received. Tap microphone to speak again."
                     } catch {
                         guard self.generation == id else { return }
@@ -147,7 +175,7 @@ final class ConversationModeController: ObservableObject {
         }
     }
     func cancel() {
-        generation = UUID(); task?.cancel(); task = nil; sound.stop(); busy = false; status = ""
+        generation = UUID(); task?.cancel(); task = nil; sound.stop(); clearSpeechAnimation(); busy = false; status = ""
     }
     func reset() {
         prepare(); history.removeAll(); contextUID = nil; contextAvatar = nil

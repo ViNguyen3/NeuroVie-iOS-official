@@ -32,7 +32,10 @@ struct KotlinMain: View {
             Group {
                 switch topContent {
                 case .character:
-                    TopFragmentKotlin(arguments: arguments)
+                    TopFragmentKotlin(arguments: arguments,
+                        speechMouthLevel: conversation.speechMouthLevel,
+                        speechActive: conversation.speechActive,
+                        speechReaction: conversation.speechReaction)
                 case .notes:
                     Phase1Placeholder(title: "NoteListFragment", detail: "Notes migration pending.")
                 case .calendar:

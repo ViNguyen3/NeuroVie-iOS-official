@@ -94,6 +94,8 @@ public:
      */
     void SetRandomExpression();
 
+    void SetNeuroVieSpeechMouth(float level, bool active);
+
     // NeuroVie: Android-compatible expression grouping.
     bool SetRandomExpressionFromGroup(const Csm::csmChar* group);
 
@@ -134,6 +136,8 @@ protected:
     void DoDraw();
 
 private:
+    float _neuroVieSpeechMouth = 0.0f;
+    bool _neuroVieSpeechActive = false;
     /**
      * @brief model3.jsonからモデルを生成する。<br>
      *         model3.jsonの記述に従ってモデル生成、モーション、物理演算などのコンポーネント生成を行う。

@@ -105,4 +105,12 @@
     }
 }
 
+- (void)setSpeechMouthLevel:(float)level active:(BOOL)active
+{
+    if (![NSThread isMainThread] || !self.didStartLive2D) { return; }
+    LAppModel *model = [[LAppLive2DManager getInstance] getModel:0];
+    if (!model || !model->GetModel()) { return; }
+    model->SetNeuroVieSpeechMouth(level, active);
+}
+
 @end

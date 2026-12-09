@@ -3,6 +3,9 @@ import SwiftUI
 // Keep one renderer alive during debug switches; the existing bridge handles model changes.
 struct TopFragmentKotlin: View {
     let arguments: AvatarLaunchArguments?
+    var speechMouthLevel: Float = 0
+    var speechActive: Bool = false
+    var speechReaction: Live2DReaction? = nil
     @State private var rendered: RenderedModel?
     @State private var busy = false
     @State private var status = ""
@@ -32,7 +35,9 @@ struct TopFragmentKotlin: View {
     var body: some View {
         VStack(spacing: 0) {
             if let rendered {
-                Live2DPreviewView(modelName: rendered.name, localModelPath: rendered.localPath, reaction: reaction)
+                Live2DPreviewView(modelName: rendered.name, localModelPath: rendered.localPath, reaction: reaction,
+                    speechMouthLevel: rendered.name == arguments?.model ? speechMouthLevel : 0,
+                    speechActive: rendered.name == arguments?.model && speechActive)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 VStack(spacing: 8) {
@@ -75,6 +80,9 @@ struct TopFragmentKotlin: View {
                 }.padding(8)
             }
             #endif
+        }
+        .onChange(of: speechReaction?.id) { _, _ in
+            if let speechReaction, rendered?.name == arguments?.model { reaction = speechReaction }
         }
         .task(id: selectionKey) { await loadSelection() }
         .onDisappear { testTask?.cancel(); generation = UUID(); busy = false }

@@ -37,7 +37,7 @@ final class SoundUtils {
     }
 
     func speak(text: String, avatarID: String, uid: String,
-               onPlaying: (String) -> Void) async throws {
+               onPlaying: (String) -> Void, onMouthLevel: (Float) -> Void) async throws {
         stop()
         let id = UUID(); generation = id
         defer { if generation == id { stop() } }
@@ -97,16 +97,35 @@ final class SoundUtils {
         audioActive = true
         let p = try AVAudioPlayer(data: audio, fileTypeHint: AVFileType.mp3.rawValue)
         player = p
+        p.isMeteringEnabled = true
         guard p.duration.isFinite, p.duration > 0, p.prepareToPlay(), p.play() else { throw Failure("Unable to play voice audio.") }
         onPlaying(provider)
         #if DEBUG
         print("[NeuroVieTTS] Playback started: \(p.duration)s")
         #endif
         // Keep the reply controller busy until playback completes. The microphone is off.
+        var mouth: Float = 0
+        var peak: Float = 0
+        var samples = 0
         while p.isPlaying {
-            try await Task.sleep(nanoseconds: 50_000_000)
             try check(id, uid: uid)
+            p.updateMeters()
+            let db = p.averagePower(forChannel: 0)
+            // Amplitude envelope, not phoneme recognition. Gate silence; boost speech.
+            let target: Float = db.isFinite && db > -50
+                ? min(1, Float(pow(10.0, Double(db) / 20.0)) * 3.5) : 0
+            mouth += (target - mouth) * (target > mouth ? 0.8 : 0.5)
+            onMouthLevel(mouth)
+            peak = max(peak, mouth); samples += 1
+            #if DEBUG
+            if samples == 1 || samples % 20 == 0 {
+                print("[NeuroVieLipSync] playback dB=\(db), mouthPeak=\(peak)")
+                peak = 0
+            }
+            #endif
+            try await Task.sleep(nanoseconds: 50_000_000)
         }
+        onMouthLevel(0)
         try check(id, uid: uid)
         #if DEBUG
         print("[NeuroVieTTS] Playback ended")

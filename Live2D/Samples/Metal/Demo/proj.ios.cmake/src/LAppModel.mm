@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import <fstream>
 #import <vector>
+#include <cmath>
 #import "LAppDefine.h"
 #import "LAppPal.h"
 #import "LAppTextureManager.h"
@@ -434,13 +435,25 @@ void LAppModel::Update()
     }
 
     // リップシンクの設定
-    if (_lipSync)
+    if (_neuroVieSpeechActive)
     {
-        csmFloat32 value = 0; // リアルタイムでリップシンクを行う場合、システムから音量を取得して0〜1の範囲で値を入力します。
-
-        for (csmUint32 i = 0; i < _lipSyncIds.GetSize(); ++i)
+        // Use the artist's declared LipSync group, after motion/physics and before Update().
+        if (_lipSyncIds.GetSize() > 0)
         {
-            _model->AddParameterValue(_lipSyncIds[i], value, 0.8f);
+            for (csmUint32 i = 0; i < _lipSyncIds.GetSize(); ++i)
+            {
+                _model->AddParameterValue(_lipSyncIds[i], _neuroVieSpeechMouth, 0.8f);
+            }
+        }
+        else
+        {
+            // Older avatars may omit the group; use the standard parameter only if real.
+            auto id = CubismFramework::GetIdManager()->GetId(ParamMouthOpenY);
+            auto index = _model->GetParameterIndex(id);
+            if (index >= 0 && index < _model->GetParameterCount())
+            {
+                _model->AddParameterValue(id, _neuroVieSpeechMouth, 0.8f);
+            }
         }
     }
 
@@ -638,6 +651,17 @@ bool LAppModel::SetRandomExpressionFromGroup(const csmChar* group)
     const csmString& selected = matches[arc4random_uniform((uint32_t)matches.size())];
     SetExpression(selected.GetRawString());
     return true;
+}
+
+void LAppModel::SetNeuroVieSpeechMouth(float level, bool active)
+{
+    if (active && !_neuroVieSpeechActive)
+    {
+        NSLog(@"[NeuroVieLipSync] Native start; declared LipSync IDs=%u", (unsigned)_lipSyncIds.GetSize());
+    }
+    if (!active && _neuroVieSpeechActive) { NSLog(@"[NeuroVieLipSync] Native reset"); }
+    _neuroVieSpeechActive = active;
+    _neuroVieSpeechMouth = active ? std::fmin(1.0f, std::fmax(0.0f, level)) : 0.0f;
 }
 
 void LAppModel::ReloadRenderer()

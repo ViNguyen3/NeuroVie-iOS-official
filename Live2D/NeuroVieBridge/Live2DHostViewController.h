@@ -21,6 +21,9 @@ NS_ASSUME_NONNULL_BEGIN
 // mode: 0 = Android 50/50, 1 = motion only, 2 = expression only.
 - (void)playReactionGroup:(NSString *)group mode:(NSInteger)mode NS_SWIFT_NAME(playReaction(group:mode:));
 
+// Main-thread speech animation input, 0...1.
+- (void)setSpeechMouthLevel:(float)level active:(BOOL)active NS_SWIFT_NAME(setSpeechMouthLevel(_:active:));
+
 @end
 
 NS_ASSUME_NONNULL_END
