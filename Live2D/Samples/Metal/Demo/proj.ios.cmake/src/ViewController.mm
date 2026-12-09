@@ -265,7 +265,7 @@ namespace {
 
     float x = width * 0.5f;
     float y = height * 0.5f;
-    float fWidth = static_cast<float>(backgroundTexture->width * 2.0f);
+    float fWidth = fmaxf(width, static_cast<float>(backgroundTexture->width * 2.0f));
     float fHeight = static_cast<float>(height) * 0.95f;
 
     _back = [[LAppSprite alloc] initWithMyVar:x
@@ -311,6 +311,7 @@ namespace {
 
 - (void)resizeSprite:(float)width Height:(float)height
 {
+    if (width <= 0 || height <= 0) { return; }
     CGSize viewSize = self.view.bounds.size;
 
     float maxWidth = viewSize.width;
@@ -324,7 +325,7 @@ namespace {
 
     float x = width * 0.5f;
     float y = height * 0.5f;
-    float fWidth = static_cast<float>(_back.GetTextureId.width * 2.0f);
+    float fWidth = fmaxf(width, static_cast<float>(_back.GetTextureId.width * 2.0f));
     float fHeight = static_cast<float>(height) * 0.95f;
 
     [_back resizeImmidiate:x Y:y Width:fWidth Height:fHeight MaxWidth:maxWidth MaxHeight:maxHeight];
@@ -470,7 +471,8 @@ namespace {
     }
     else
     {
-        [self resizeSprite:size.width Height:size.height];
+        CGSize viewSize = self.view.bounds.size;
+        [self resizeSprite:viewSize.width Height:viewSize.height];
     }
 }
 

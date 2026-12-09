@@ -613,6 +613,33 @@ void LAppModel::SetRandomExpression()
     }
 }
 
+bool LAppModel::SetRandomExpressionFromGroup(const csmChar* group)
+{
+    if (!group || !_expressionManager) { return false; }
+    NSString *requested = [[NSString stringWithUTF8String:group] lowercaseString];
+    if (!requested.length) { return false; }
+    if ([requested isEqualToString:@"tapbody"]) { requested = @"tap_body"; }
+    std::vector<csmString> matches;
+    for (csmMap<csmString, ACubismMotion*>::const_iterator it = _expressions.Begin();
+         it != _expressions.End(); ++it)
+    {
+        if (!it->Second) { continue; }
+        NSString *name = [NSString stringWithUTF8String:it->First.GetRawString()];
+        if (!name) { continue; }
+        NSString *lower = [[name stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] lowercaseString];
+        NSString *bucket = @"tap_body";
+        if ([lower containsString:@"idle"]) { bucket = @"idle"; }
+        else if ([lower containsString:@"happy"]) { bucket = @"happy"; }
+        else if ([lower containsString:@"sad"]) { bucket = @"sad"; }
+        else if ([lower containsString:@"angry"]) { bucket = @"angry"; }
+        if ([bucket isEqualToString:requested]) { matches.push_back(it->First); }
+    }
+    if (matches.empty()) { return false; }
+    const csmString& selected = matches[arc4random_uniform((uint32_t)matches.size())];
+    SetExpression(selected.GetRawString());
+    return true;
+}
+
 void LAppModel::ReloadRenderer()
 {
     DeleteRenderer();

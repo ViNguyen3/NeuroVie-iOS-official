@@ -8,6 +8,7 @@
 #import "Live2DHostViewController.h"
 #import "ViewController.h"
 #import "LAppLive2DManager.h"
+#import "LAppDefine.h"
 
 @interface Live2DHostViewController ()
 
@@ -81,6 +82,27 @@
 
     NSLog(@"[Live2DHost] Loading bundled Live2D model: %@", modelName);
     [[LAppLive2DManager getInstance] changeSceneByModelNameOrDefault:modelName];
+}
+
+// The prototype renders on the main thread (MetalConfig.h).
+- (void)playReactionGroup:(NSString *)group mode:(NSInteger)mode
+{
+    if (![NSThread isMainThread] || !self.didStartLive2D || !self.view.window) { return; }
+    if (![@[@"Idle", @"TapBody", @"Happy", @"Sad", @"Angry"] containsObject:group]) { return; }
+    LAppModel *model = [[LAppLive2DManager getInstance] getModel:0];
+    if (!model || !model->GetModel()) { return; }
+    BOOL expression = mode == 2 || (mode == 0 && arc4random_uniform(2) == 0);
+    if (expression)
+    {
+        bool played = model->SetRandomExpressionFromGroup(group.UTF8String);
+        NSLog(@"[NeuroVieReaction] %@ exp3: %@", group, played ? @"started" : @"no matching expression");
+    }
+    else
+    {
+        auto handle = model->StartRandomMotion(group.UTF8String, LAppDefine::PriorityNormal);
+        NSLog(@"[NeuroVieReaction] %@ motion3: %@", group,
+              handle == Csm::InvalidMotionQueueEntryHandleValue ? @"not started (missing or busy)" : @"started");
+    }
 }
 
 @end

@@ -94,6 +94,9 @@ public:
      */
     void SetRandomExpression();
 
+    // NeuroVie: Android-compatible expression grouping.
+    bool SetRandomExpressionFromGroup(const Csm::csmChar* group);
+
     /**
      * @brief   イベントの発火を受け取る
      *

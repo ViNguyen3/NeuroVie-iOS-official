@@ -18,6 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)loadModelNamed:(NSString *)modelName; 
 - (void)loadModelNamed:(NSString *)modelName localPath:(nullable NSString *)localPath;
 
+// mode: 0 = Android 50/50, 1 = motion only, 2 = expression only.
+- (void)playReactionGroup:(NSString *)group mode:(NSInteger)mode NS_SWIFT_NAME(playReaction(group:mode:));
+
 @end
 
 NS_ASSUME_NONNULL_END

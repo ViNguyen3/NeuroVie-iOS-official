@@ -10,6 +10,8 @@ struct TopFragmentKotlin: View {
     @State private var showTest = false
     @State private var testTask: Task<Void, Never>?
     @State private var generation = UUID()
+    @State private var reaction: Live2DReaction?
+    @State private var reactionMode: Live2DReaction.Mode = .automatic
 
     private struct RenderedModel {
         let name: String
@@ -30,7 +32,7 @@ struct TopFragmentKotlin: View {
     var body: some View {
         VStack(spacing: 0) {
             if let rendered {
-                Live2DPreviewView(modelName: rendered.name, localModelPath: rendered.localPath)
+                Live2DPreviewView(modelName: rendered.name, localModelPath: rendered.localPath, reaction: reaction)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 VStack(spacing: 8) {
@@ -56,6 +58,20 @@ struct TopFragmentKotlin: View {
                         Button("Haru") { rendered = bundled("Haru"); status = "" }
                             .disabled(busy)
                     }.font(.caption)
+                    if rendered != nil {
+                        Picker("Reaction mode", selection: $reactionMode) {
+                            Text("50/50").tag(Live2DReaction.Mode.automatic)
+                            Text("Motion").tag(Live2DReaction.Mode.motion)
+                            Text("Expression").tag(Live2DReaction.Mode.expression)
+                        }.pickerStyle(.segmented)
+                        HStack {
+                            ForEach(Live2DReaction.Group.allCases, id: \.self) { group in
+                                Button(group.rawValue) {
+                                    reaction = Live2DReaction(group: group, mode: reactionMode)
+                                }.disabled(busy)
+                            }
+                        }.font(.caption)
+                    }
                 }.padding(8)
             }
             #endif
