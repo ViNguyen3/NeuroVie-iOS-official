@@ -6,6 +6,8 @@ struct KotlinMain: View {
     let senderUID: String?
     var isPreview = false
     var closePreview: (() -> Void)? = nil
+    var onSignOut: (() -> Void)? = nil
+    var onOpenBrowser: (() -> Void)? = nil
 
     private enum TopContent { case character, notes, calendar }
     private enum Destination: String, Identifiable {
@@ -27,7 +29,7 @@ struct KotlinMain: View {
                 switch topContent {
                 case .character:
                     Phase1Placeholder(title: arguments?.name ?? "TopFragmentKotlin",
-                                      detail: "Selected avatar loading and Live2D rendering pending.")
+                                      detail: "Live2D rendering pending. Avatar metadata is separate from model files.")
                 case .notes:
                     Phase1Placeholder(title: "NoteListFragment", detail: "Notes migration pending.")
                 case .calendar:
@@ -48,6 +50,12 @@ struct KotlinMain: View {
                 case .menu:
                     VStack(spacing: 16) {
                         Phase1Placeholder(title: "MenuDialogFragment", detail: "Original menu source not yet supplied.")
+                        if let onOpenBrowser {
+                            Button("Open library") { destination = nil; onOpenBrowser() }
+                        }
+                        if let onSignOut {
+                            Button("Sign out", role: .destructive) { destination = nil; onSignOut() }
+                        }
                         #if DEBUG
                         // Temporary test route, not a claim about the Android menu.
                         NavigationLink("Test three-page browser (debug)") { MainHostView() }

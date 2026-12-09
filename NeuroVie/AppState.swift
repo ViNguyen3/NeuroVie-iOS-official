@@ -1,38 +1,137 @@
 import SwiftUI
+import Combine
 import FirebaseCore
 import FirebaseAuth
 
-// App-lifetime authentication state. Memory initialization is pending its source batch.
 @MainActor
 final class AppState: ObservableObject {
     enum Session: Equatable {
-        case starting, configurationMissing, signedOut, signedIn(String)
+        case starting, configurationMissing, signedOut, registrationPending(String), signedIn(String)
     }
-
     @Published private(set) var session: Session = .starting
+    @Published private(set) var authBusy = false
+    @Published private(set) var userModel: UserModel?
+    @Published private(set) var avatarProfile: AvatarProfile?
+    @Published private(set) var profileStatus = ""
+    @Published private(set) var avatarStatus = ""
+    @Published var authError: String?
+    @Published var showBrowser = false
     private var authHandle: AuthStateDidChangeListenerHandle?
     private var started = false
+    private var loadedUID: String?
+    private var loadTask: Task<Void, Never>?
 
     func start() {
         guard !started else { return }
         started = true
-
-        if FirebaseApp.app() == nil {
-            guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
-                  let options = FirebaseOptions(contentsOfFile: path) else {
-                session = .configurationMissing
-                return
-            }
-            FirebaseApp.configure(options: options)
+        // This is the only Firebase initialization site in the Phase 1 app.
+        guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+              let options = FirebaseOptions(contentsOfFile: path) else {
+            session = .configurationMissing; return
         }
+        FirebaseApp.configure(options: options)
+        authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, _ in
+            Task { @MainActor in self?.reconcileSession() }
+        }
+    }
 
-        // Keep this single listener for the lifetime of the app's root state.
-        authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
-            let uid = user?.uid
-            Task { @MainActor in
-                guard let self else { return }
-                self.session = uid.map { .signedIn($0) } ?? .signedOut
-            }
+    private func pendingKey(_ uid: String) -> String { "registration_pending.\(uid)" }
+
+    private func reconcileSession() {
+        guard !authBusy else { return }
+        guard let user = Auth.auth().currentUser else {
+            loadTask?.cancel(); loadedUID = nil; userModel = nil; avatarProfile = nil
+            profileStatus = ""; avatarStatus = ""; showBrowser = false
+            session = .signedOut; return
+        }
+        let uid = user.uid
+        if UserDefaults.standard.string(forKey: pendingKey(uid)) != nil {
+            session = .registrationPending(uid); return
+        }
+        if loadedUID != uid {
+            loadTask?.cancel(); loadedUID = uid; userModel = nil
+            avatarProfile = loadAvatarProfile(userId: uid)
+            profileStatus = "Loading profile…"; avatarStatus = "Loading avatar metadata…"
+            loadTask = Task { await self.loadProfiles(uid: uid) }
+        }
+        session = .signedIn(uid)
+    }
+
+    func signIn(email: String, password: String) async {
+        guard session == .signedOut, !authBusy else { return }
+        authBusy = true; authError = nil
+        defer { authBusy = false; reconcileSession() }
+        do {
+            _ = try await Auth.auth().signIn(withEmail: email, password: password)
+            showBrowser = true // Android LogIn -> MainHostActivity
+        } catch { authError = error.localizedDescription }
+    }
+
+    func signUp(name: String, email: String, password: String) async {
+        guard session == .signedOut, !authBusy else { return }
+        authBusy = true; authError = nil
+        defer { authBusy = false; reconcileSession() }
+        do {
+            // Fail before creating an Auth account if the legacy database is not configured.
+            try FirebaseHelper.validateRegistrationConfiguration()
+            let result = try await Auth.auth().createUser(withEmail: email, password: password)
+            let uid = result.user.uid
+            // Auth creates and signs in immediately. Hold navigation until both writes succeed.
+            UserDefaults.standard.set(name, forKey: pendingKey(uid))
+            try await FirebaseHelper.finishRegistration(uid: uid, name: name, email: result.user.email ?? email)
+            UserDefaults.standard.removeObject(forKey: pendingKey(uid))
+            showBrowser = true
+        } catch { authError = error.localizedDescription }
+    }
+
+    func retryRegistration() async {
+        guard !authBusy, let user = Auth.auth().currentUser,
+              let name = UserDefaults.standard.string(forKey: pendingKey(user.uid)), let email = user.email else { return }
+        authBusy = true; authError = nil
+        let uid = user.uid
+        defer { authBusy = false; reconcileSession() }
+        do {
+            try await FirebaseHelper.finishRegistration(uid: uid, name: name, email: email)
+            UserDefaults.standard.removeObject(forKey: pendingKey(uid))
+            showBrowser = true
+        } catch { authError = error.localizedDescription }
+    }
+
+    func signOut() {
+        guard !authBusy else { return }
+        authError = nil
+        do { try Auth.auth().signOut(); reconcileSession() }
+        catch { authError = error.localizedDescription }
+    }
+
+    private func loadProfiles(uid: String) async {
+        do {
+            let profile = try await FirebaseHelper.fetchUserModel(uid: uid)
+            guard !Task.isCancelled, loadedUID == uid else { return }
+            userModel = profile
+            profileStatus = profile == nil ? "No users/uid document found." : "User profile loaded."
+        } catch {
+            guard !Task.isCancelled, loadedUID == uid else { return }
+            profileStatus = "Profile read failed: \(error.localizedDescription)"
+        }
+        guard !Task.isCancelled, loadedUID == uid, let local = avatarProfile,
+              let id = local.id, !id.isEmpty else { return }
+        do {
+            let remote = try await FirebaseHelper.fetchAvatar(id: id)
+            guard !Task.isCancelled, loadedUID == uid else { return }
+            if var profile = remote {
+                // Keep only the current device's local file path.
+                profile.localPath = local.localPath
+                profile.name = profile.name ?? local.name
+                profile.voiceId = profile.voiceId ?? local.voiceId
+                profile.model = profile.model ?? local.model
+                profile.personalityPrompt = profile.personalityPrompt ?? local.personalityPrompt
+                avatarProfile = profile
+                avatarStatus = "Avatar metadata loaded."
+            } else { avatarStatus = "Avatar document not found; using local selection." }
+        } catch {
+            guard !Task.isCancelled, loadedUID == uid else { return }
+            avatarStatus = "Avatar read failed: \(error.localizedDescription)"
         }
     }
 }
