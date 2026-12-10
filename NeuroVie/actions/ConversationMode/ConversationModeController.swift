@@ -29,7 +29,7 @@ struct AssistantReplyRequest: Encodable {
     let voiceId: String
     let userText: String
     let personality: String
-    let userProfileSummary = "" // Phase 5 will supply persisted memory.
+    let userProfileSummary: String
     let history: [Turn]
     let runtime: Runtime
 }
@@ -149,8 +149,7 @@ final class ConversationModeController: ObservableObject {
         if contextUID != uid || contextAvatar != avatarID {
             history.removeAll(); contextUID = uid; contextAvatar = avatarID
         }
-        let requestBody = AssistantReplyRequest(avatarId: avatarID, voiceId: args.voiceId ?? "",
-            userText: text, personality: args.personality ?? "", history: history, runtime: .now())
+        // Memory is hydrated inside the cancellable task before the request.
         let id = UUID(); generation = id
         let activeLoop = loopID
         avatarName = args.name ?? "Character"
@@ -173,6 +172,12 @@ final class ConversationModeController: ObservableObject {
             }
             do {
                 guard let user = Auth.auth().currentUser, user.uid == uid else { throw Failure("Account changed.") }
+                let memory = try await MemorySessionCache.shared.load(uid: uid, avatar: avatarID, fallback: self.history)
+                try self.check(id, uid: uid)
+                let requestBody = AssistantReplyRequest(avatarId: avatarID, voiceId: args.voiceId ?? "",
+                    userText: text, personality: args.personality ?? "", userProfileSummary: memory.profileSummary,
+                    history: memory.history, runtime: .now())
+                self.history = memory.history
                 let token = try await user.getIDToken()
                 try self.check(id, uid: uid)
                 var request = URLRequest(url: URL(string: "https://us-central1-messageapp-2c1d1.cloudfunctions.net/assistantReply")!)
@@ -202,6 +207,7 @@ final class ConversationModeController: ObservableObject {
                     self.history.append(.init(role: "user", content: text))
                     self.history.append(.init(role: "assistant", content: result.text))
                     self.history = Array(self.history.suffix(12))
+                    MemorySessionCache.shared.recordExchange(uid: uid, avatar: avatarID, user: text, assistant: result.text)
                 }
                 #if DEBUG
                 print("[NeuroVieReply] Reply received: \(result.text.count) characters; motion=\(self.motionTag); intent=\(self.intentType); tool=\(result.toolUsed ?? "none")")

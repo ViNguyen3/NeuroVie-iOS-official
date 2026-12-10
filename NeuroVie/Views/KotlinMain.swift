@@ -83,7 +83,11 @@ struct KotlinMain: View {
                     conversation.startLoop(voice: voice, arguments: arguments, senderUID: senderUID)
                 },
                 onCalendar: { topContent = .calendar },
-                onChat: { destination = .chat }
+                onChat: {
+                    conversation.prepare()
+                    if voice.running { voice.stop() }
+                    destination = .chat
+                }
             )
         }
         .sheet(item: $destination) { item in
@@ -115,8 +119,7 @@ struct KotlinMain: View {
                     }.padding()
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { destination = nil } } }
                 case .chat:
-                    Phase1Placeholder(title: "AvatarChatActivity", detail: "Text conversation migration pending.")
-                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { destination = nil } } }
+                    AvatarChatActivity(arguments: arguments, senderUID: senderUID, close: { destination = nil })
                 }
             }
         }
