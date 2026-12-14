@@ -29,19 +29,7 @@ struct LaunchView: View {
             }
         case .signedIn(let uid):
             if appState.showBrowser {
-                VStack(spacing: 0) {
-                    // Temporary bridge until the real Library / avatar grid is migrated.
-                    Button("Open selected character") { appState.showBrowser = false }.padding()
-                    MainHostView()
-                    #if DEBUG
-                    Text("UID: \(uid)").font(.caption2).textSelection(.enabled).padding(4)
-                    Text(appState.profileStatus).font(.caption).padding(4)
-                    if let user = appState.userModel { Text("Username: \(user.username)").font(.caption) }
-                    Text(appState.avatarStatus).font(.caption).padding(4)
-                    #endif
-                    Button("Sign out") { appState.signOut() }.padding()
-                    if let message = appState.authError { Text(message).font(.footnote).padding() }
-                }
+                MainHostView(appState: appState, uid: uid).id(uid)
             } else {
                 KotlinMain(arguments: appState.avatarProfile?.launchArguments, senderUID: uid,
                     onSignOut: { appState.signOut() }, onOpenBrowser: { appState.showBrowser = true })

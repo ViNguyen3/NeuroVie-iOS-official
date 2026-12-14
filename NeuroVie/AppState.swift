@@ -20,6 +20,7 @@ final class AppState: ObservableObject {
     private var started = false
     private var loadedUID: String?
     private var loadTask: Task<Void, Never>?
+    private var avatarSelectionRevision = UUID()
 
     func start() {
         guard !started else { return }
@@ -104,6 +105,37 @@ final class AppState: ObservableObject {
         catch { authError = error.localizedDescription }
     }
 
+    // Opening a contact does not change the device's saved default avatar.
+    func openLibraryAvatar(_ avatar: AvatarProfile, uid: String) throws {
+        guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid,
+              let profile = ModelStorageManager.libraryProfile(avatar, uid: uid) else {
+            throw ModelStorageManager.Failure("This avatar is not available on this device.")
+        }
+        avatarSelectionRevision = UUID()
+        avatarProfile = profile
+        avatarStatus = "Selected avatar metadata loaded."
+        showBrowser = false
+        print("[NeuroVieLibrary] Opened selected contact")
+    }
+
+    @discardableResult
+    func removeLibraryAvatar(_ avatar: AvatarProfile, uid: String) throws -> Bool {
+        guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid, let model = avatar.model else {
+            throw ModelStorageManager.Failure("Sign in to remove a downloaded avatar.")
+        }
+        try ModelStorageManager.removeCachedModel(avatar, uid: uid)
+        let wasFavorite = loadAvatarProfile(userId: uid).model == model
+        if wasFavorite {
+            UserDefaults.standard.removeObject(forKey: "avatar_prefs.\(uid)")
+        }
+        if avatarProfile?.model == model {
+            avatarSelectionRevision = UUID()
+            avatarProfile = .defaultAvatar
+            avatarStatus = "Removed selected avatar; Labu selected."
+        }
+        return wasFavorite
+    }
+
     private func loadProfiles(uid: String) async {
         do {
             let profile = try await FirebaseHelper.fetchUserModel(uid: uid)
@@ -116,9 +148,10 @@ final class AppState: ObservableObject {
         }
         guard !Task.isCancelled, loadedUID == uid, let local = avatarProfile,
               let id = local.id, !id.isEmpty else { return }
+        let revision = avatarSelectionRevision
         do {
             let remote = try await FirebaseHelper.fetchAvatar(id: id)
-            guard !Task.isCancelled, loadedUID == uid else { return }
+            guard !Task.isCancelled, loadedUID == uid, avatarSelectionRevision == revision else { return }
             if var profile = remote {
                 // Keep only the current device's local file path.
                 profile.localPath = local.localPath
@@ -130,7 +163,7 @@ final class AppState: ObservableObject {
                 avatarStatus = "Avatar metadata loaded."
             } else { avatarStatus = "Avatar document not found; using local selection." }
         } catch {
-            guard !Task.isCancelled, loadedUID == uid else { return }
+            guard !Task.isCancelled, loadedUID == uid, avatarSelectionRevision == revision else { return }
             avatarStatus = "Avatar read failed: \(error.localizedDescription)"
         }
     }

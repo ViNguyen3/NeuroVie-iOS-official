@@ -103,8 +103,6 @@ struct KotlinMain: View {
                             Button("Sign out", role: .destructive) { destination = nil; onSignOut() }
                         }
                         #if DEBUG
-                        // Temporary test route, not a claim about the Android menu.
-                        NavigationLink("Test three-page browser (debug)") { MainHostView() }
                         Button("Return to character (debug)") {
                             topContent = .character
                             destination = nil

@@ -175,8 +175,36 @@ typedef struct
     unsigned int size;
     Csm::csmString shaderFilePath(LAppDefine::ShaderPath);
     shaderFilePath += LAppDefine::ShaderName;
-    unsigned char* shaderRawString = LAppPal::LoadFileAsBytes(shaderFilePath.GetRawString(), &size);
-    NSString* shader = [NSString stringWithUTF8String:(char *)shaderRawString];
+    unsigned char* shaderRawString =
+        LAppPal::LoadFileAsBytes(shaderFilePath.GetRawString(), &size);
+
+    if (shaderRawString == NULL || size == 0)
+    {
+        if (shaderRawString != NULL)
+        {
+            LAppPal::ReleaseBytes(shaderRawString);
+        }
+
+        NSLog(@"[NeuroVieMetal] Failed to load sprite shader");
+        [compileOptions release];
+        return;
+    }
+
+    NSString* shader = [[[NSString alloc]
+        initWithBytes:shaderRawString
+        length:size
+        encoding:NSUTF8StringEncoding] autorelease];
+
+    LAppPal::ReleaseBytes(shaderRawString);
+
+    if (shader == nil)
+    {
+        NSLog(@"[NeuroVieMetal] Invalid shader encoding");
+        [compileOptions release];
+        return;
+    }
+
+    NSLog(@"[NeuroVieMetal] Sprite shader loaded safely: %u bytes", size);
 
     NSError* compileError;
     id<MTLLibrary> shaderLib = [device newLibraryWithSource:shader options:compileOptions error:&compileError];

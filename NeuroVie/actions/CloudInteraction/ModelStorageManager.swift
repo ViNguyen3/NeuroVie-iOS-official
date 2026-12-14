@@ -82,6 +82,50 @@ enum ModelStorageManager {
 
     private static var activeDownloads = Set<String>()
 
+    // Reuse the exact account-scoped cache location from the Phase 3 downloader.
+    private static func cachedFolder(model: String, uid: String) throws -> URL {
+        try validateName(model); try validateName(uid)
+        return try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                           appropriateFor: nil, create: true)
+            .appendingPathComponent("avatars", isDirectory: true)
+            .appendingPathComponent(uid, isDirectory: true)
+            .appendingPathComponent(model, isDirectory: true)
+    }
+
+    // Check availability without downloading anything or trusting remote localPath.
+    static func libraryProfile(_ avatar: AvatarProfile, uid: String) -> AvatarProfile? {
+        guard Auth.auth().currentUser?.uid == uid,
+              avatar.rendererType.lowercased() == "live2d",
+              let model = avatar.model, (try? validateName(model)) != nil else { return nil }
+        var profile = avatar
+        profile.localPath = nil
+        if avatar.assetModel {
+            guard let root = Bundle.main.resourceURL else { return nil }
+            let folder = root.appendingPathComponent("Res/Resources/\(model)", isDirectory: true)
+            let json = folder.appendingPathComponent("\(model).model3.json")
+            guard FileManager.default.fileExists(atPath: json.path),
+                  (try? validateModel(in: folder, files: [])) != nil else { return nil }
+        } else {
+            guard !avatar.files.isEmpty,
+                  let folder = try? cachedFolder(model: model, uid: uid),
+                  !activeDownloads.contains(folder.path),
+                  (try? validateModel(in: folder, files: avatar.files)) != nil else { return nil }
+            profile.localPath = folder.path
+        }
+        return profile
+    }
+
+    static func removeCachedModel(_ avatar: AvatarProfile, uid: String) throws {
+        guard Auth.auth().currentUser?.uid == uid, !avatar.assetModel,
+              avatar.rendererType.lowercased() == "live2d", let model = avatar.model else {
+            throw Failure("Only downloaded Live2D avatars can be removed from this account.")
+        }
+        let folder = try cachedFolder(model: model, uid: uid)
+        guard !activeDownloads.contains(folder.path) else { throw Failure("Wait until this download finishes.") }
+        let fm = FileManager.default
+        if fm.fileExists(atPath: folder.path) { try fm.removeItem(at: folder) }
+    }
+
     static func downloadModelFiles(avatar: AvatarProfile,
                                    progress: (Int, Int) -> Void = { _, _ in }) async throws -> URL {
         guard let uid = Auth.auth().currentUser?.uid else { throw Failure("Sign in before downloading.") }

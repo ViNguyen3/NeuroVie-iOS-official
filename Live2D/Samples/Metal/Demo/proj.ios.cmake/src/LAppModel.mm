@@ -18,6 +18,7 @@
 #import <CubismModelSettingJson.hpp>
 #import <Id/CubismIdManager.hpp>
 #import <Motion/CubismMotion.hpp>
+#import <Motion/CubismMotionJson.hpp>
 #import <Motion/CubismMotionQueueEntry.hpp>
 #import <Physics/CubismPhysics.hpp>
 #import <Rendering/Metal/CubismRenderer_Metal.hpp>
@@ -311,9 +312,55 @@ void LAppModel::PreloadMotionGroup(const csmChar* group)
             LAppPal::PrintLogLn("[APP]load motion: %s => [%s_%d] ", path.GetRawString(), group, i);
         }
 
-        csmByte* buffer;
-        csmSizeInt size;
-        buffer = CreateBuffer(path.GetRawString(), &size);
+//        csmByte* buffer;
+//        csmSizeInt size;
+//        buffer = CreateBuffer(path.GetRawString(), &size);
+        csmSizeInt size = 0;
+        csmByte* buffer = CreateBuffer(path.GetRawString(), &size);
+
+        if (buffer == NULL || size <= 0)
+        {
+            if (buffer != NULL)
+            {
+                DeleteBuffer(buffer, path.GetRawString());
+            }
+
+            LAppPal::PrintLogLn(
+                "[NeuroVieMotion] Unable to read: %s",
+                path.GetRawString()
+            );
+
+            continue;
+        }
+
+        bool consistent = false;
+
+        {
+            CubismMotionJson motionJson(buffer, size);
+            consistent = motionJson.HasConsistency();
+        }
+
+        if (!consistent)
+        {
+            LAppPal::PrintLogLn(
+                "[NeuroVieMotion] Skipping inconsistent motion: %s",
+                path.GetRawString()
+            );
+
+            DeleteBuffer(buffer, path.GetRawString());
+            continue;
+        }
+
+        LAppPal::PrintLogLn(
+            "[NeuroVieMotion] Validated: %s",
+            path.GetRawString()
+        );
+        // DEBUG: Identify problematic motion
+        NSLog(@"[MOTION DEBUG] Path: %s | Group: %s | Index: %d | Size: %d",
+              path.GetRawString(),
+              group,
+              (int)i,
+              (int)size);
         CubismMotion* tmpMotion = static_cast<CubismMotion*>(LoadMotion(buffer, size, name.GetRawString(), NULL, NULL, _modelSetting, group, i));
 
         if (tmpMotion)
@@ -494,9 +541,36 @@ CubismMotionQueueEntryHandle LAppModel::StartMotion(const csmChar* group, csmInt
         csmString path = fileName;
         path = _modelHomeDir + path;
 
-        csmByte* buffer;
-        csmSizeInt size;
-        buffer = CreateBuffer(path.GetRawString(), &size);
+//        csmByte* buffer;
+//        csmSizeInt size;
+//        buffer = CreateBuffer(path.GetRawString(), &size);
+        csmSizeInt size = 0;
+        csmByte* buffer = CreateBuffer(path.GetRawString(), &size);
+
+        bool consistent = false;
+
+        if (buffer != NULL && size > 0)
+        {
+            CubismMotionJson motionJson(buffer, size);
+            consistent = motionJson.HasConsistency();
+        }
+
+        if (!consistent)
+        {
+            LAppPal::PrintLogLn(
+                "[NeuroVieMotion] Rejected motion: %s",
+                path.GetRawString()
+            );
+
+            if (buffer != NULL)
+            {
+                DeleteBuffer(buffer, path.GetRawString());
+            }
+
+            _motionManager->SetReservePriority(0);
+
+            return InvalidMotionQueueEntryHandleValue;
+        }
         motion = static_cast<CubismMotion*>(LoadMotion(buffer, size, NULL, onFinishedMotionHandler, NULL, _modelSetting, group, no));
 
         if (motion)
@@ -511,6 +585,12 @@ CubismMotionQueueEntryHandle LAppModel::StartMotion(const csmChar* group, csmInt
     {
         motion->SetBeganMotionHandler(onBeganMotionHandler);
         motion->SetFinishedMotionHandler(onFinishedMotionHandler);
+    }
+    
+    if (motion == NULL)
+    {
+        _motionManager->SetReservePriority(0);
+        return InvalidMotionQueueEntryHandleValue;
     }
 
     //voice
