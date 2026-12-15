@@ -11,6 +11,8 @@ struct AvatarOverviewFragment: View {
     let title: String
     let initialStatus: String
     let canDownload: Bool
+    var showCreatorLink: Bool = true
+    @State private var showCreator = false
     @Environment(\.dismiss) private var dismiss
     @State private var description = ""
     @State private var creatorName: String?
@@ -82,6 +84,12 @@ struct AvatarOverviewFragment: View {
                             (Text("Original model by ") + Text(artist).bold())
                                 .font(.subheadline)
                         }
+                        if showCreatorLink, let creatorID = avatar.creatorId, !creatorID.isEmpty {
+                            Button { showCreator = true } label: {
+                                Label("View creator profile", systemImage: "person.crop.circle")
+                                    .font(.subheadline.weight(.semibold))
+                            }.tint(accent)
+                        }
                         if let url = sourceURL {
                             Link(destination: url) {
                                 Label(sourceLabel, systemImage: "arrow.up.right")
@@ -119,6 +127,11 @@ struct AvatarOverviewFragment: View {
         .background(pageColor)
         .environment(\.colorScheme, .light)
         .task { await loadDescription() }
+        .sheet(isPresented: $showCreator) {
+            if let creatorID = avatar.creatorId, !creatorID.isEmpty {
+                CreatorDetailActivity(appState: appState, uid: uid, creatorID: creatorID)
+            }
+        }
         .alert("Add to Library?", isPresented: $confirmDownload) {
             Button("Download") { startDownload() }
             Button("Not now", role: .cancel) {}

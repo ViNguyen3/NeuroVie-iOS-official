@@ -14,7 +14,7 @@ struct MainHostView: View {
                     .tag(MainPagerAdapter.Page.library)
                 MainPageFragment(appState: appState, uid: uid, isActive: selectedPage == .avatars)
                     .tag(MainPagerAdapter.Page.avatars)
-                Phase1Placeholder(title: "CreatorMarketFragment", detail: "Creator marketplace — Phase 6C.")
+                CreatorMarketFragment(appState: appState, uid: uid, isActive: selectedPage == .creators)
                     .tag(MainPagerAdapter.Page.creators)
             }.tabViewStyle(.page(indexDisplayMode: .never))
             HStack {
