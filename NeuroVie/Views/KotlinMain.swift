@@ -10,6 +10,7 @@ struct KotlinMain: View {
     var closePreview: (() -> Void)? = nil
     var onSignOut: (() -> Void)? = nil
     var onOpenBrowser: (() -> Void)? = nil
+    var settingsAppState: AppState? = nil
 
     private enum TopContent { case character, notes, calendar }
     private enum Destination: String, Identifiable {
@@ -95,7 +96,12 @@ struct KotlinMain: View {
                 switch item {
                 case .menu:
                     VStack(spacing: 16) {
-                        Phase1Placeholder(title: "MenuDialogFragment", detail: "Original menu source not yet supplied.")
+                        Text("Menu").font(.headline)
+                        if let settingsAppState, let uid = senderUID, !isPreview {
+                            NavigationLink("Settings") {
+                                SettingsFragment(appState: settingsAppState, uid: uid)
+                            }
+                        }
                         if let onOpenBrowser {
                             Button("Open library") { destination = nil; onOpenBrowser() }
                         }
@@ -115,11 +121,11 @@ struct KotlinMain: View {
                         }
                         #endif
                     }.padding()
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { destination = nil } } }
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { destination = nil }.disabled(settingsAppState?.authBusy == true) } }
                 case .chat:
                     AvatarChatActivity(arguments: arguments, senderUID: senderUID, close: { destination = nil })
                 }
-            }
+            }.interactiveDismissDisabled(settingsAppState?.authBusy == true)
         }
         .onDisappear { conversation.reset(); if voice.running { voice.stop() } }
         .onChange(of: scenePhase) { _, phase in

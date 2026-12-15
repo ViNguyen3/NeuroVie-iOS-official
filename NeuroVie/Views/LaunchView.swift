@@ -32,7 +32,8 @@ struct LaunchView: View {
                 MainHostView(appState: appState, uid: uid).id(uid)
             } else {
                 KotlinMain(arguments: appState.avatarProfile?.launchArguments, senderUID: uid,
-                    onSignOut: { appState.signOut() }, onOpenBrowser: { appState.showBrowser = true })
+                    onSignOut: { appState.signOut() }, onOpenBrowser: { appState.showBrowser = true },
+                    settingsAppState: appState)
             }
         }
     }

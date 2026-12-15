@@ -18,6 +18,9 @@ struct LogIn: View {
     }
     private var loginForm: some View {
         AuthPage(title: "Login") {
+            if let notice = appState.accountNotice {
+                Text(notice).font(.footnote).multilineTextAlignment(.center)
+            }
             TextField("Enter your email", text: $email).textContentType(.emailAddress)
                 .keyboardType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
                 .modifier(AuthFieldStyle())

@@ -2,6 +2,7 @@ import SwiftUI
 import Combine
 import FirebaseCore
 import FirebaseAuth
+import FirebaseFirestore
 
 @MainActor
 final class AppState: ObservableObject {
@@ -15,6 +16,7 @@ final class AppState: ObservableObject {
     @Published private(set) var profileStatus = ""
     @Published private(set) var avatarStatus = ""
     @Published var authError: String?
+    @Published private(set) var accountNotice: String?
     @Published var showBrowser = false
     @Published private(set) var libraryRevision = UUID()
     @Published private(set) var marketplaceDownload: MarketplaceDownload?
@@ -64,6 +66,7 @@ final class AppState: ObservableObject {
         guard session == .signedOut, !authBusy else { return }
         authBusy = true; authError = nil
         defer { authBusy = false; reconcileSession() }
+        accountNotice = nil
         do {
             _ = try await Auth.auth().signIn(withEmail: email, password: password)
             showBrowser = true // Android LogIn -> MainHostActivity
@@ -74,6 +77,7 @@ final class AppState: ObservableObject {
         guard session == .signedOut, !authBusy else { return }
         authBusy = true; authError = nil
         defer { authBusy = false; reconcileSession() }
+        accountNotice = nil
         do {
             // Fail before creating an Auth account if the legacy database is not configured.
             try FirebaseHelper.validateRegistrationConfiguration()
@@ -105,6 +109,28 @@ final class AppState: ObservableObject {
         authError = nil
         do { try Auth.auth().signOut(); reconcileSession() }
         catch { authError = error.localizedDescription }
+    }
+
+    // Match Android's deletion-request workflow. Backend completion is separate.
+    func requestAccountDeletion(uid: String) async throws {
+        guard !authBusy, session == .signedIn(uid), Auth.auth().currentUser?.uid == uid else {
+            throw FirebaseHelper.ServiceError.notAuthenticated
+        }
+        guard marketplaceDownload == nil else {
+            throw ModelStorageManager.Failure("Finish the current avatar download first.")
+        }
+        authBusy = true; authError = nil
+        defer { authBusy = false; reconcileSession() }
+        try await Firestore.firestore().collection("users").document(uid).updateData([
+            "status": "pending_delete",
+            "delete_requested_at": FieldValue.serverTimestamp()
+        ])
+        guard Auth.auth().currentUser?.uid == uid else { return }
+        accountNotice = "Your account deletion request has been submitted. Deletion is not yet confirmed."
+        do { try Auth.auth().signOut() }
+        catch {
+            authError = "Deletion request submitted, but sign-out failed. Please sign out again."
+        }
     }
 
     // Marketplace downloads use the existing account-scoped cache and downloader.
