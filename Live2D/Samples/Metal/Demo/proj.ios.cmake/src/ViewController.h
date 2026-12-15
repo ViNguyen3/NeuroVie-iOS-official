@@ -11,6 +11,9 @@
 
 @interface ViewController : UIViewController <MetalViewDelegate>
 
+// Opt-in per host; never change the normal room renderer default.
+@property (nonatomic, assign) BOOL neuroVieTransparentBackground;
+
 @property (nonatomic) bool anotherTarget;
 @property (nonatomic) float spriteColorR;
 @property (nonatomic) float spriteColorG;

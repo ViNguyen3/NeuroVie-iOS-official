@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LaunchView: View {
     @ObservedObject var appState: AppState
+    @StateObject private var quickRoute = QuickAssistantRoute.shared
     var body: some View {
         switch appState.session {
         case .starting:
@@ -16,7 +17,7 @@ struct LaunchView: View {
         case .configurationMissing:
             Phase1Placeholder(title: "Firebase configuration missing", detail: "Add GoogleService-Info.plist to the application target.")
         case .signedOut:
-            LogIn(appState: appState)
+            LogIn(appState: appState).onAppear { quickRoute.close() }
         case .registrationPending:
             AuthPage(title: "Finish account setup") {
                 Text("Your authentication account was created. Both database profiles must finish saving before continuing.")
@@ -28,7 +29,9 @@ struct LaunchView: View {
                 if appState.authBusy { ProgressView().tint(.white) }
             }
         case .signedIn(let uid):
-            if appState.showBrowser {
+            if quickRoute.isOpen {
+                QuickAssistantView(uid: uid, close: { quickRoute.close() }).id(uid)
+            } else if appState.showBrowser {
                 MainHostView(appState: appState, uid: uid).id(uid)
             } else {
                 KotlinMain(arguments: appState.avatarProfile?.launchArguments, senderUID: uid,

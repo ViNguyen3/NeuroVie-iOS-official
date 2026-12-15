@@ -24,7 +24,7 @@ struct AssistantReplyRequest: Encodable {
             return Self(currentDate: day, currentTime: formatter.string(from: date), timezone: zone.identifier)
         }
     }
-    let mode = "live_talk"
+    var mode = "live_talk"
     let avatarId: String
     let voiceId: String
     let userText: String
@@ -41,6 +41,7 @@ struct AssistantReplyResult: Decodable {
     let motion: String?
     let intent: Intent?
     let toolUsed: String?
+    let ui: AssistantOptionalToolCard?
     var text: String {
         let value = (content ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         return value.isEmpty ? (replyText ?? "").trimmingCharacters(in: .whitespacesAndNewlines) : value
@@ -54,6 +55,7 @@ final class ConversationModeController: ObservableObject {
     private var loopID = UUID()
     private weak var loopVoice: RealtimeTranscriptionManager?
     @Published private(set) var replyText = ""
+    @Published private(set) var toolCard: AssistantToolCard?
     @Published private(set) var status = ""
     @Published private(set) var motionTag = ""
     @Published private(set) var intentType = ""
@@ -135,11 +137,18 @@ final class ConversationModeController: ObservableObject {
 
     func prepare() {
         cancel()
-        replyText = ""; motionTag = ""; intentType = ""; avatarName = ""
+        replyText = ""; motionTag = ""; intentType = ""; avatarName = ""; toolCard = nil
     }
 
-    private func submit(_ transcript: String, arguments: AvatarLaunchArguments?, senderUID: String?) {
-        guard loopEnabled, !busy else { return }
+    // Quick assistant sends a single voice_turn, with the same memory and voice gateway.
+    func submitSingle(_ text: String, arguments: AvatarLaunchArguments?, senderUID: String?) {
+        guard !busy, !loopEnabled else { return }
+        prepare()
+        submit(text, arguments: arguments, senderUID: senderUID, mode: "voice_turn")
+    }
+
+    private func submit(_ transcript: String, arguments: AvatarLaunchArguments?, senderUID: String?, mode: String = "live_talk") {
+        guard (loopEnabled || mode == "voice_turn"), !busy else { return }
         let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { finishLoop("No speech received. Tap microphone to restart."); return }
         guard let args = arguments, let avatarID = args.uid, !avatarID.isEmpty,
@@ -153,7 +162,7 @@ final class ConversationModeController: ObservableObject {
         let id = UUID(); generation = id
         let activeLoop = loopID
         avatarName = args.name ?? "Character"
-        busy = true; status = "Thinking…"; replyText = ""; motionTag = ""; intentType = ""
+        busy = true; status = "Thinking…"; replyText = ""; motionTag = ""; intentType = ""; toolCard = nil
         task = Task { [weak self] in
             guard let self else { return }
             var resumeListening = false
@@ -174,7 +183,7 @@ final class ConversationModeController: ObservableObject {
                 guard let user = Auth.auth().currentUser, user.uid == uid else { throw Failure("Account changed.") }
                 let memory = try await MemorySessionCache.shared.load(uid: uid, avatar: avatarID, fallback: self.history)
                 try self.check(id, uid: uid)
-                let requestBody = AssistantReplyRequest(avatarId: avatarID, voiceId: args.voiceId ?? "",
+                let requestBody = AssistantReplyRequest(mode: mode, avatarId: avatarID, voiceId: args.voiceId ?? "",
                     userText: text, personality: args.personality ?? "", userProfileSummary: memory.profileSummary,
                     history: memory.history, runtime: .now())
                 self.history = memory.history
@@ -186,7 +195,7 @@ final class ConversationModeController: ObservableObject {
                 request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
                 request.httpBody = try JSONEncoder().encode(requestBody)
                 #if DEBUG
-                print("[NeuroVieReply] Request: live_talk, history=\(requestBody.history.count)")
+                print("[NeuroVieReply] Request: \(mode), history=\(requestBody.history.count)")
                 #endif
                 let (data, response) = try await URLSession.shared.data(for: request)
                 try self.check(id, uid: uid)
@@ -204,6 +213,7 @@ final class ConversationModeController: ObservableObject {
                     self.replyText = ""; self.status = "Device action not available in this migration batch: \(self.intentType). Nothing executed on iOS."
                 } else {
                     self.replyText = result.text; self.status = "Reply received."
+                    if mode == "voice_turn" { self.toolCard = result.ui?.value }
                     self.history.append(.init(role: "user", content: text))
                     self.history.append(.init(role: "assistant", content: result.text))
                     self.history = Array(self.history.suffix(12))
@@ -215,7 +225,7 @@ final class ConversationModeController: ObservableObject {
                 if !self.replyText.isEmpty {
                     self.status = "Generating voice…"
                     do {
-                        try await self.sound.speak(text: result.text, avatarID: avatarID, uid: uid, onPlaying: { provider in
+                        try await self.sound.speak(text: result.text, avatarID: avatarID, uid: uid, mode: mode, onPlaying: { provider in
                             guard self.generation == id else { return }
                             self.status = "Speaking (\(provider))…"
                             self.speechActive = true
@@ -229,14 +239,16 @@ final class ConversationModeController: ObservableObject {
                         })
                         try self.check(id, uid: uid)
                         self.clearSpeechAnimation()
-                        self.status = "Resuming listening…"
+                        self.status = mode == "voice_turn" ? "Ready for your next question." : "Resuming listening…"
                         #if DEBUG
                         print("[NeuroVieLoop] Playback completed; preparing next turn")
                         #endif
                         // SoundUtils has already released playback audio. Allow speaker tail to settle.
-                        try await Task.sleep(for: .milliseconds(350))
-                        try self.check(id, uid: uid)
-                        resumeListening = true
+                        if mode == "live_talk" {
+                            try await Task.sleep(for: .milliseconds(350))
+                            try self.check(id, uid: uid)
+                            resumeListening = true
+                        }
                     } catch {
                         guard self.generation == id else { return }
                         try self.check(id, uid: uid)

@@ -26,6 +26,11 @@
     
     self.live2DViewController = [[ViewController alloc] init];
     
+    self.live2DViewController.neuroVieTransparentBackground = self.neuroVieTransparentBackground;
+    if (self.neuroVieTransparentBackground) {
+        self.view.opaque = NO;
+        self.view.backgroundColor = [UIColor clearColor];
+    }
     [self addChildViewController:self.live2DViewController];
     self.live2DViewController.view.frame = self.view.bounds;
     self.live2DViewController.view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;

@@ -117,6 +117,12 @@ namespace {
 
     // Set the device for the layer so the layer can create drawable textures that can be rendered to
     // on this device.
+    if (self.neuroVieTransparentBackground) {
+        view.opaque = NO;
+        view.backgroundColor = [UIColor clearColor];
+        view.metalLayer.opaque = NO;
+        view.metalLayer.backgroundColor = [UIColor clearColor].CGColor;
+    }
     view.metalLayer.device = device;
 
     // Set this class as the delegate to receive resize and render callbacks.
@@ -479,7 +485,7 @@ namespace {
 
 - (void)renderSprite:(id<MTLRenderCommandEncoder>)renderEncoder
 {
-    if (_back != nil)
+    if (!self.neuroVieTransparentBackground && _back != nil)
     {
         [_back renderImmidiate:renderEncoder];
     }
@@ -501,7 +507,8 @@ namespace {
     renderPassDescriptor.colorAttachments[0].texture = currentDrawable.texture;
     renderPassDescriptor.colorAttachments[0].loadAction = MTLLoadActionClear;
     renderPassDescriptor.colorAttachments[0].storeAction = MTLStoreActionStore;
-    renderPassDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(1, 1, 1, 1);
+    renderPassDescriptor.colorAttachments[0].clearColor = self.neuroVieTransparentBackground
+        ? MTLClearColorMake(0, 0, 0, 0) : MTLClearColorMake(1, 1, 1, 1);
 
     id<MTLRenderCommandEncoder> renderEncoder = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
 

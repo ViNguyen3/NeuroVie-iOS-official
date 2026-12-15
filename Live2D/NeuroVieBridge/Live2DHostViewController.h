@@ -11,6 +11,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface Live2DHostViewController : UIViewController
 
+// Set before view loading. Normal character screens default to NO.
+@property (nonatomic, assign) BOOL neuroVieTransparentBackground;
+
 @property (nonatomic, copy, nullable) NSString *modelName;
 @property (nonatomic, copy, nullable) NSString *localModelPath;
 

@@ -23,11 +23,14 @@ struct Live2DPreviewView: UIViewControllerRepresentable {
     let reaction: Live2DReaction?
     let speechMouthLevel: Float
     let speechActive: Bool
+    let transparentBackground: Bool
     let modelName: String
     let localModelPath: String?
 
     init(modelName: String, localModelPath: String? = nil, reaction: Live2DReaction? = nil,
-         speechMouthLevel: Float = 0, speechActive: Bool = false) {
+         speechMouthLevel: Float = 0, speechActive: Bool = false,
+         transparentBackground: Bool = false) {
+        self.transparentBackground = transparentBackground
         self.speechMouthLevel = speechMouthLevel
         self.speechActive = speechActive
         self.reaction = reaction
@@ -38,6 +41,7 @@ struct Live2DPreviewView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> Live2DHostViewController {
         context.coordinator.lastReaction = reaction?.id
         let controller = Live2DHostViewController()
+        controller.neuroVieTransparentBackground = transparentBackground
         controller.modelName = modelName
         controller.localModelPath = localModelPath
         return controller

@@ -14,7 +14,7 @@ final class SoundUtils {
         let requestId: String
         let avatarId: String
         let text: String
-        let mode = "live_talk"
+        var mode = "live_talk"
         let voicePreference: String
     }
     private struct GatewayError: Decodable { let error: String }
@@ -36,7 +36,7 @@ final class SoundUtils {
         return result.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    func speak(text: String, avatarID: String, uid: String,
+    func speak(text: String, avatarID: String, uid: String, mode: String = "live_talk",
                onPlaying: (String) -> Void, onMouthLevel: (Float) -> Void) async throws {
         stop()
         let id = UUID(); generation = id
@@ -51,7 +51,7 @@ final class SoundUtils {
         var provider = "unknown"
         for attempt in 0..<2 {
             try check(id, uid: uid)
-            let body = VoiceRequest(requestId: UUID().uuidString, avatarId: avatarID, text: speech, voicePreference: preference)
+            let body = VoiceRequest(requestId: UUID().uuidString, avatarId: avatarID, text: speech, mode: mode, voicePreference: preference)
             var request = URLRequest(url: URL(string: "https://us-central1-messageapp-2c1d1.cloudfunctions.net/synthesizeVoice")!)
             request.httpMethod = "POST"
             request.timeoutInterval = 120

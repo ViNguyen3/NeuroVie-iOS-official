@@ -38,9 +38,17 @@ struct KotlinMain: View {
                         speechActive: conversation.speechActive,
                         speechReaction: conversation.speechReaction)
                 case .notes:
-                    Phase1Placeholder(title: "NoteListFragment", detail: "Notes migration pending.")
+                    if let uid = senderUID, !isPreview {
+                        NoteListFragment(uid: uid).id(uid)
+                    } else {
+                        Phase1Placeholder(title: "Notes", detail: "Sign in to access your notes.")
+                    }
                 case .calendar:
-                    Phase1Placeholder(title: "Calendar", detail: "Calendar migration pending.")
+                    if let uid = senderUID, !isPreview {
+                        ReminderCalendarView(uid: uid).id(uid)
+                    } else {
+                        Phase1Placeholder(title: "Calendar", detail: "Sign in to access your reminders.")
+                    }
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
             if voice.running || voice.status != "Ready" {
