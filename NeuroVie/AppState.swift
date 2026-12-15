@@ -16,6 +16,8 @@ final class AppState: ObservableObject {
     @Published private(set) var avatarStatus = ""
     @Published var authError: String?
     @Published var showBrowser = false
+    @Published private(set) var libraryRevision = UUID()
+    @Published private(set) var marketplaceDownload: MarketplaceDownload?
     private var authHandle: AuthStateDidChangeListenerHandle?
     private var started = false
     private var loadedUID: String?
@@ -105,6 +107,52 @@ final class AppState: ObservableObject {
         catch { authError = error.localizedDescription }
     }
 
+    // Marketplace downloads use the existing account-scoped cache and downloader.
+    struct MarketplaceDownload {
+        let uid: String
+        let avatarID: String
+        var completed: Int
+        var total: Int
+    }
+
+    func downloadMarketplaceAvatar(_ avatar: AvatarProfile, uid: String) async throws {
+        guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid,
+              let id = avatar.id, !id.isEmpty, !avatar.assetModel,
+              avatar.rendererType.lowercased() == "live2d", avatar.isFree else {
+            throw ModelStorageManager.Failure("This avatar is not available for download.")
+        }
+        guard marketplaceDownload == nil else {
+            throw ModelStorageManager.Failure("Please wait for the current download to finish.")
+        }
+        marketplaceDownload = MarketplaceDownload(uid: uid, avatarID: id, completed: 0,
+                                                  total: Set(avatar.files).count)
+        defer { marketplaceDownload = nil }
+        _ = try await ModelStorageManager.downloadModelFiles(avatar: avatar) { completed, total in
+            guard self.session == .signedIn(uid), Auth.auth().currentUser?.uid == uid else { return }
+            self.marketplaceDownload = MarketplaceDownload(uid: uid, avatarID: id, completed: completed, total: total)
+        }
+        guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid else {
+            throw ModelStorageManager.Failure("Account changed during download.")
+        }
+        guard ModelStorageManager.libraryProfile(avatar, uid: uid) != nil else {
+            throw ModelStorageManager.Failure("Downloaded model is not available. Please retry.")
+        }
+        libraryRevision = UUID()
+    }
+
+    // Single saved default. This changes the selected character but does not open it.
+    func setMarketplaceDefault(_ avatar: AvatarProfile, uid: String) throws {
+        guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid,
+              let profile = ModelStorageManager.libraryProfile(avatar, uid: uid) else {
+            throw ModelStorageManager.Failure("Download this avatar before setting it as default.")
+        }
+        saveDefaultAvatarProfile(profile, userId: uid)
+        avatarSelectionRevision = UUID()
+        avatarProfile = profile
+        avatarStatus = "Default avatar selected."
+        libraryRevision = UUID()
+    }
+
     // Opening a contact does not change the device's saved default avatar.
     func openLibraryAvatar(_ avatar: AvatarProfile, uid: String) throws {
         guard session == .signedIn(uid), Auth.auth().currentUser?.uid == uid,
@@ -133,6 +181,7 @@ final class AppState: ObservableObject {
             avatarProfile = .defaultAvatar
             avatarStatus = "Removed selected avatar; Labu selected."
         }
+        libraryRevision = UUID()
         return wasFavorite
     }
 

@@ -12,7 +12,7 @@ struct MainHostView: View {
             TabView(selection: $selectedPage) {
                 LibraryFragment(appState: appState, uid: uid)
                     .tag(MainPagerAdapter.Page.library)
-                Phase1Placeholder(title: "MainPageFragment", detail: "Avatar marketplace — Phase 6B.")
+                MainPageFragment(appState: appState, uid: uid, isActive: selectedPage == .avatars)
                     .tag(MainPagerAdapter.Page.avatars)
                 Phase1Placeholder(title: "CreatorMarketFragment", detail: "Creator marketplace — Phase 6C.")
                     .tag(MainPagerAdapter.Page.creators)

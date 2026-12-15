@@ -18,6 +18,7 @@ struct LibraryFragment: View {
     @ObservedObject var appState: AppState
     let uid: String
     @State private var entries: [LibraryEntry] = []
+    @State private var cachedProfiles: [AvatarProfile] = []
     @State private var search = ""
     @State private var loading = true
     @State private var error = ""
@@ -78,7 +79,7 @@ struct LibraryFragment: View {
             }
         }
         .padding(.top, 12)
-        .task(id: uid) { await reload() }
+        .task(id: appState.libraryRevision) { await reload() }
         .sheet(item: $chat) { entry in
             NavigationStack {
                 AvatarChatActivity(arguments: entry.avatar.launchArguments, senderUID: uid, close: { chat = nil })
@@ -147,6 +148,8 @@ struct LibraryFragment: View {
         loading = true; error = ""
         defer { if generation == token { loading = false } }
         guard Auth.auth().currentUser?.uid == uid else { entries = []; return }
+        // Recheck the full cached catalog immediately when a local model or default changes.
+        if !cachedProfiles.isEmpty { applyProfiles(cachedProfiles) }
         var profiles: [AvatarProfile] = []
         do {
             let snapshot = try await Firestore.firestore().collection("avatars").getDocuments()
@@ -156,8 +159,14 @@ struct LibraryFragment: View {
             guard !Task.isCancelled, generation == token, Auth.auth().currentUser?.uid == uid else { return }
             self.error = "Could not refresh avatar metadata. \(error.localizedDescription)"
             // Keep previously fetched entries on transient failures, rechecking local availability.
-            profiles = entries.map(\.avatar)
+            profiles = cachedProfiles.isEmpty ? entries.map(\.avatar) : cachedProfiles
         }
+        cachedProfiles = profiles
+        applyProfiles(profiles)
+    }
+
+    private func applyProfiles(_ catalog: [AvatarProfile]) {
+        var profiles = catalog
         if !profiles.contains(where: { $0.id == AvatarProfile.defaultAvatar.id }) {
             profiles.append(.defaultAvatar)
         }
