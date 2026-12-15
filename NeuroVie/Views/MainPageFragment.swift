@@ -40,6 +40,7 @@ struct MainPageFragment: View {
     @State private var generation = UUID()
     @State private var actionError: String?
     @State private var notice = ""
+    @State private var overviewEntry: MarketplaceEntry?
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
     private let pageColor = Color(red: 1, green: 247.0/255, blue: 251.0/255)
@@ -103,6 +104,12 @@ struct MainPageFragment: View {
         .onChange(of: appState.libraryRevision) { _, _ in
             refreshLocalStatus()
         }
+        .sheet(item: $overviewEntry) { entry in
+            AvatarOverviewFragment(appState: appState, uid: uid, avatar: entry.avatar,
+                                   title: entry.title,
+                                   initialStatus: entry.availability == .notDownloaded && !entry.avatar.isFree ? "Premium" : entry.status,
+                                   canDownload: entry.availability == .notDownloaded && entry.avatar.isFree)
+        }
         .alert("Marketplace", isPresented: Binding(
             get: { actionError != nil }, set: { if !$0 { actionError = nil } }
         )) {
@@ -114,26 +121,32 @@ struct MainPageFragment: View {
 
     private func avatarCard(_ entry: MarketplaceEntry) -> some View {
         VStack(spacing: 7) {
-            // The grid controls the width; the image must not influence column sizing.
-            GeometryReader { geometry in
-                AsyncImage(url: URL(string: entry.avatar.profileImageUrl ?? "")) { phase in
-                    switch phase {
-                    case .success(let image): image.resizable().scaledToFill()
-                    case .empty: placeholder
-                    case .failure: placeholder
-                    @unknown default: placeholder
+            Button { overviewEntry = entry } label: {
+                VStack(spacing: 7) {
+                    // The grid controls the width; the image must not influence column sizing.
+                    GeometryReader { geometry in
+                        AsyncImage(url: URL(string: entry.avatar.profileImageUrl ?? "")) { phase in
+                            switch phase {
+                            case .success(let image): image.resizable().scaledToFill()
+                            case .empty: placeholder
+                            case .failure: placeholder
+                            @unknown default: placeholder
+                            }
+                        }
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .background(cardColor)
+                        .clipped()
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
+                    .frame(height: 140)
+                    .accessibilityHidden(true)
+                    Text(entry.title).font(.subheadline.bold()).lineLimit(1)
+                        .truncationMode(.tail)
+                        .frame(minWidth: 0, maxWidth: .infinity)
                 }
-                .frame(width: geometry.size.width, height: geometry.size.height)
-                .background(cardColor)
-                .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-            }
-            .frame(height: 140)
-            .accessibilityHidden(true)
-            Text(entry.title).font(.subheadline.bold()).lineLimit(1)
-                .truncationMode(.tail)
-                .frame(minWidth: 0, maxWidth: .infinity)
+                .contentShape(Rectangle())
+            }.buttonStyle(.plain)
+                .accessibilityLabel("View \(entry.title) overview")
             if let progress = appState.marketplaceDownload,
                progress.uid == uid, progress.avatarID == entry.id {
                 VStack(spacing: 3) {
