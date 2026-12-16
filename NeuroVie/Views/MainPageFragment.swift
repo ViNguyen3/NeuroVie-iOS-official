@@ -41,6 +41,7 @@ struct MainPageFragment: View {
     @State private var actionError: String?
     @State private var notice = ""
     @State private var overviewEntry: MarketplaceEntry?
+    @State private var showUpload = false
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
     private let pageColor = Color(red: 1, green: 247.0/255, blue: 251.0/255)
@@ -58,7 +59,13 @@ struct MainPageFragment: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack {
-                Color.clear.frame(width: 44, height: 44)
+                if AvatarUploadRepository.enabled {
+                    Button { showUpload = true } label: {
+                        Image(systemName: "plus.circle").frame(width: 44, height: 44)
+                    }.accessibilityLabel("Upload avatar")
+                } else {
+                    Color.clear.frame(width: 44, height: 44)
+                }
                 Spacer()
                 Text("Discover").font(.title2.bold())
                 Spacer()
@@ -103,6 +110,13 @@ struct MainPageFragment: View {
         }
         .onChange(of: appState.libraryRevision) { _, _ in
             refreshLocalStatus()
+        }
+        .sheet(isPresented: $showUpload) {
+            NavigationStack {
+                UploadModelActivity(uid: uid) {
+                    Task { await reload() }
+                }
+            }
         }
         .sheet(item: $overviewEntry) { entry in
             AvatarOverviewFragment(appState: appState, uid: uid, avatar: entry.avatar,

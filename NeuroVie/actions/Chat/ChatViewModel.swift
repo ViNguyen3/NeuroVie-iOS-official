@@ -1,6 +1,8 @@
 import Foundation
 import Combine
 import FirebaseAuth
+import PhotosUI
+import SwiftUI
 
 @MainActor
 final class ChatViewModel: ObservableObject {
@@ -11,6 +13,10 @@ final class ChatViewModel: ObservableObject {
     @Published private(set) var error = ""
     @Published private(set) var stage = ""
     @Published var draft = ""
+    @Published private(set) var attachment: Data?
+    @Published private(set) var preparingPhoto = false
+    private var photoTask: Task<Void, Never>?
+    private var photoRevision = UUID()
     private var task: Task<Void, Never>?
     private var generation = UUID()
     private var authHandle: AuthStateDidChangeListenerHandle?
@@ -53,7 +59,7 @@ final class ChatViewModel: ObservableObject {
     }
     func send(arguments: AvatarLaunchArguments?, senderUID: String?) {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard ready, !loading, !sending, !text.isEmpty, let args = arguments,
+        guard ready, !loading, !sending, !preparingPhoto, attachment == nil, !text.isEmpty, let args = arguments,
               let user = senderUID, let avatar = args.uid, uid == user, avatarID == avatar,
               Auth.auth().currentUser?.uid == user else { return }
         guard text.utf16.count <= 8000 else { error = "Message is too long (8,000 UTF-16 units maximum)."; return }
@@ -107,7 +113,76 @@ final class ChatViewModel: ObservableObject {
             }
         }
     }
+    func preparePhoto(_ item: PhotosPickerItem) {
+        guard ChatMediaRepository.uploadsEnabled, ready, !sending,
+              let user = uid, Auth.auth().currentUser?.uid == user else { return }
+        removePhoto()
+        let revision = photoRevision
+        let id = generation
+        preparingPhoto = true; error = ""
+        photoTask = Task { [weak self] in
+            guard let self else { return }
+            defer {
+                if self.photoRevision == revision {
+                    self.preparingPhoto = false; self.photoTask = nil
+                }
+            }
+            do {
+                guard let data = try await item.loadTransferable(type: Data.self) else {
+                    throw ChatFailure("Could not load the selected photo.")
+                }
+                try Task.checkCancellation()
+                guard self.generation == id, self.photoRevision == revision,
+                      Auth.auth().currentUser?.uid == user else { return }
+                self.attachment = try ChatMediaRepository.prepareJPEG(data)
+            } catch {
+                guard self.generation == id, self.photoRevision == revision, !Task.isCancelled else { return }
+                self.error = error.localizedDescription
+            }
+        }
+    }
+
+    func removePhoto() {
+        photoRevision = UUID(); photoTask?.cancel(); photoTask = nil
+        attachment = nil; preparingPhoto = false
+    }
+
+    func sendPhoto(arguments: AvatarLaunchArguments?, senderUID: String?) {
+        guard ChatMediaRepository.uploadsEnabled, ready, !loading, !sending, !preparingPhoto,
+              let jpeg = attachment, let user = senderUID, let avatar = arguments?.uid,
+              uid == user, avatarID == avatar, Auth.auth().currentUser?.uid == user else { return }
+        let repo = ChatRepository(uid: user, avatarID: avatar)
+        let media = ChatMediaRepository(uid: user, avatarID: avatar)
+        let id = generation
+        let messageID = UUID()
+        sending = true; error = ""; stage = "Uploading photo…"
+        task = Task { [weak self] in
+            guard let self else { return }
+            defer { if self.generation == id { self.sending = false; self.stage = ""; self.task = nil } }
+            var saving = false
+            do {
+                let message = try await media.upload(jpeg, messageID: messageID)
+                try self.check(id, repo: repo)
+                self.stage = "Saving photo…"; saving = true
+                try await repo.save(message)
+                try self.check(id, repo: repo)
+                self.messages.append(message)
+                self.removePhoto()
+                // Photo attachments are stored in chat, not sent to the text-only AI or memory.
+            } catch {
+                guard self.generation == id else { return }
+                if saving {
+                    self.ready = false
+                    self.error = "Photo save not confirmed. Reopen chat to check before sending again."
+                } else {
+                    self.error = "Photo upload did not complete. You can retry. " + error.localizedDescription
+                }
+            }
+        }
+    }
+
     func close() {
+        removePhoto()
         generation = UUID(); task?.cancel(); task = nil
         if let authHandle { Auth.auth().removeStateDidChangeListener(authHandle) }
         authHandle = nil; uid = nil; avatarID = nil
